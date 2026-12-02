@@ -71,12 +71,12 @@
         <span>📡 連結 RSS 與公開試算表</span>
         <button onclick="toggle('feedModal',0)" class="text-slate-400">✕</button>
       </div>
-      <p class="text-slate-400">RSS 網址（每行一個）：</p>
-      <textarea id="rssIn" rows="3" placeholder="https://natalie.mu/music/feed/news" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 p-2 text-white"></textarea>
+      <p class="text-slate-400">RSS 網址（每行一個，已內建動漫與演唱會情報源）：</p>
+      <textarea id="rssIn" rows="4" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 p-2 text-white"></textarea>
       <p class="mt-2.5 text-slate-400">Google 試算表 CSV 網址（選填）：</p>
       <input id="csvIn" type="url" placeholder="https://docs.google.com/.../export?format=csv" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-2 text-white" />
       <div class="mt-4 flex justify-between">
-        <button id="clearFeed" class="rounded-lg bg-slate-800 px-3 py-2 text-slate-300">清除</button>
+        <button id="resetFeed" class="rounded-lg bg-slate-800 px-3 py-2 text-slate-300">恢復預設源</button>
         <button id="saveFeed" class="rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white">儲存並同步</button>
       </div>
     </div>
@@ -117,7 +117,7 @@
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
     const $ = id => document.getElementById(id);
-    const toggle = (id, show) => { $(id).classList.toggle('hidden', !show); $(id).classList.toggle('flex', !!show); };
+    const toggle = (id, show) => { $(id).classList.toggle('hidden', !show);$(id).classList.toggle('flex', !!show); };
     const META = {
       all: { label: "全部" },
       anime: { label: "日本動漫", cls: "bg-sky-500/15 text-sky-300 border-sky-500/30" },
@@ -125,11 +125,27 @@
       jpop: { label: "J-POP", cls: "bg-amber-500/15 text-amber-300 border-amber-500/30" }
     };
 
+    // 內建保底重點場次
+    const DEFAULT_EVENTS = [
+      { id: "cwt-74", title: "CWT-74《台北場》台灣同人誌販售會", category: "cosplay", stageLabel: "首日開場", targetIso: "2026-12-12T10:30:00+08:00", localTimezone: "Asia/Taipei", venue: "國立臺灣大學綜合體育館", city: "台北", sourceUrl: "https://www.comicworld.com.tw/" },
+      { id: "acosta-12", title: "acosta! @ 池袋太陽城 Cosplay 祭典", category: "cosplay", stageLabel: "一般入場", targetIso: "2026-12-19T10:00:00+09:00", localTimezone: "Asia/Tokyo", venue: "池袋陽光城展示廳 B・C・D", city: "東京", sourceUrl: "https://acosta.jp/" },
+      { id: "yonezu-tw", title: "米津玄師 臺北大巨蛋演唱會", category: "jpop", stageLabel: "首日開演", targetIso: "2026-12-26T18:00:00+08:00", localTimezone: "Asia/Taipei", venue: "臺北大巨蛋 Taipei Dome", city: "台北", sourceUrl: "https://reissuerecords.net/" },
+      { id: "c109", title: "Comic Market 109 (C109) 冬季同人展", category: "anime", stageLabel: "Day 1 開場", targetIso: "2026-12-29T10:30:00+09:00", localTimezone: "Asia/Tokyo", venue: "東京國際展示場 Tokyo Big Sight", city: "東京", sourceUrl: "https://www.comiket.co.jp/" },
+      { id: "yoasobi-tw", title: "YOASOBI ASIA TOUR 超惑星 IN TAIPEI", category: "jpop", stageLabel: "首日開演", targetIso: "2027-01-09T18:00:00+08:00", localTimezone: "Asia/Taipei", venue: "臺北大巨蛋 Taipei Dome", city: "台北", sourceUrl: "https://www.yoasobi-music.jp/" }
+    ];
+
+    // 預設公開 RSS 情報源（巴哈姆特 GNN + Music Natalie + 台灣演唱會/動漫展新聞 RSS）
+    const DEFAULT_RSS = [
+      "https://gnn.gamer.com.tw/rss.xml",
+      "https://natalie.mu/music/feed/news",
+      "https://news.google.com/rss/search?q=%E6%BC%94%E5%94%B1%E6%9C%83+OR+%E5%8B%95%E6%BC%AB%E5%B1%95+OR+Cosplay+%E5%8F%B0%E7%81%A3&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    ].join("\n");
+
     let baseList = [], rssList = [], csvList = [], cat = "all", tzMode = "event";
     const getStore = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
     const allEvents = () => {
       const m = new Map();
-      [...baseList, ...rssList, ...csvList, ...getStore("ev_custom")].forEach(e => m.set(e.id, e));
+      [...DEFAULT_EVENTS, ...baseList, ...rssList, ...csvList, ...getStore("ev_custom")].forEach(e => m.set(e.id, e));
       return [...m.values()].sort((a, b) => new Date(a.targetIso) - new Date(b.targetIso));
     };
     const fmt = (iso, tz) => new Intl.DateTimeFormat("zh-TW", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }).format(new Date(iso));
@@ -141,24 +157,26 @@
         const link = (el.link || "").trim();
         const desc = (el.description || el.content || "").replace(/<[^>]+>/g, " ").trim();
         const txt = `${title} ${desc}`;
-        if (!/(ライブ|ツアー|公演|開催|フェス|イベント|演唱會|見面會|同人|Cosplay|展覽|祭|CWT|FF|acosta)/i.test(txt)) return;
+        if (!/(ライブ|ツアー|公演|開催|フェス|イベント|演唱會|見面會|巡迴|開賣|售票|同人|Cosplay|展覽|快閃店|動漫節|漫博|祭|CWT|FF|acosta)/i.test(txt)) return;
 
-        const m1 = txt.match(/(202\d)[-/.年](\d{1,2})[-/.月](\d{1,2})/), m2 = txt.match(/(\d{1,2})[月/](\d{1,2})日?/);
+        const m1 = txt.match(/(202\d)\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/);
+        const m2 = txt.match(/(\d{1,2})\s*[月/]\s*(\d{1,2})\s*日?/);
         if (!m1 && !m2) return;
         const mo = +(m1 ? m1[2] : m2[1]), d = +(m1 ? m1[3] : m2[2]);
         if (mo < 1 || mo > 12 || d < 1 || d > 31) return;
         const y = m1 ? +m1[1] : now.getFullYear() + (mo < now.getMonth() + 1 ? 1 : 0);
-        const category = /cos|外拍|acosta/i.test(txt) ? "cosplay" : (/ライブ|ツアー|公演|演唱會|見面會/i.test(txt) || url.includes("music") ? "jpop" : "anime");
+
+        const category = /cos|外拍|acosta/i.test(txt) ? "cosplay" : (/ライブ|ツアー|公演|演唱會|見面會|巡迴/i.test(txt) || url.includes("music") ? "jpop" : "anime");
         const mt = txt.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-        const isJp = url.includes(".jp") || /[\u3040-\u30ff]/.test(title);
+        const isJp = url.includes("natalie.mu") || (/[\u3040-\u30ff]/.test(title) && !/台灣|台北|高雄/.test(txt));
         const targetIso = `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}T${mt ? mt[1].padStart(2,"0")+":"+mt[2] : (category==="jpop"?"18:00":"10:30")}:00${isJp?"+09:00":"+08:00"}`;
         if (new Date(targetIso) < now - 864e5) return;
 
         const mv = txt.match(/([^\s、。，「」【】()（）]+?(?:大巨蛋|小巨蛋|Zepp|武道館|ドーム|アリーナ|ホール|展示場|體育館|爭艷館|世貿|駁二|文創園區|會館))/i);
         out.push({
-          id: `rss-${i}-${title.slice(0,8)}`, title, category, stageLabel: "RSS 情報", targetIso,
+          id: `rss-${title.slice(0,12)}-${mo}${d}`, title, category, stageLabel: "RSS 情報", targetIso,
           localTimezone: isJp ? "Asia/Tokyo" : "Asia/Taipei",
-          venue: mv ? mv[1] : (isJp ? "日本會場（詳見公告）" : "台灣會場（詳見公告）"),
+          venue: mv ? mv[1] : (isJp ? "日本會場（詳見原文）" : "台灣會場（詳見原文）"),
           city: isJp ? "日本" : "台灣", sourceUrl: link, note: desc.slice(0, 55)
         });
       });
@@ -166,15 +184,19 @@
     }
 
     async function syncAll() {
-      $("status").textContent = "⏳ 同步中...";
+      $("status").textContent = "⏳ 同步 RSS 中...";
       try { const r = await fetch(`./events.json?t=${Date.now()}`, { cache: "no-store" }); if (r.ok) baseList = await r.json(); } catch {}
+
+      const savedRss = localStorage.getItem("ev_rss");
+      const rssUrls = (savedRss !== null ? savedRss : DEFAULT_RSS).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       rssList = [];
-      for (const u of (localStorage.getItem("ev_rss") || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean)) {
+      for (const u of rssUrls) {
         try {
           const d = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(u)}`)).json();
           if (d.status === "ok" && d.items) rssList.push(...parseRssItems(d.items, u));
         } catch {}
       }
+
       csvList = [];
       const csvU = localStorage.getItem("ev_csv");
       if (csvU) {
@@ -186,7 +208,7 @@
           }).filter(Boolean);
         } catch {}
       }
-      $("status").textContent = `已同步 ${allEvents().length} 筆（雲端 ${baseList.length} / RSS ${rssList.length}）`;
+      $("status").textContent = `共 ${allEvents().length} 筆場次（含 RSS ${rssList.length} 筆）`;
       render();
     }
 
@@ -269,9 +291,14 @@
 
     $("tzSel").onchange = e => { tzMode = e.target.value; render(); };
     $("addBtn").onclick = () => toggle("addModal", 1);
-    $("feedBtn").onclick = () => { $("rssIn").value = localStorage.getItem("ev_rss") || ""; $("csvIn").value = localStorage.getItem("ev_csv") || ""; toggle("feedModal", 1); };
+    $("feedBtn").onclick = () => {
+      const saved = localStorage.getItem("ev_rss");
+      $("rssIn").value = saved !== null ? saved : DEFAULT_RSS;
+      $("csvIn").value = localStorage.getItem("ev_csv") || "";
+      toggle("feedModal", 1);
+    };
     $("saveFeed").onclick = () => { localStorage.setItem("ev_rss", $("rssIn").value.trim()); $("csvIn").value.trim() ? localStorage.setItem("ev_csv", $("csvIn").value.trim()) : localStorage.removeItem("ev_csv"); toggle("feedModal", 0); syncAll(); };
-    $("clearFeed").onclick = () => { localStorage.removeItem("ev_rss"); localStorage.removeItem("ev_csv"); toggle("feedModal", 0); syncAll(); };
+    $("resetFeed").onclick = () => { localStorage.removeItem("ev_rss"); localStorage.removeItem("ev_csv"); toggle("feedModal", 0); syncAll(); };
 
     $("addForm").onsubmit = e => {
       e.preventDefault();
