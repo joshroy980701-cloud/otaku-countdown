@@ -10,9 +10,9 @@
   "theme_color": "#020617",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "InShot_20261202_145445657.jpg",
       "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
