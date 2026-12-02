@@ -1,5 +1,5 @@
-const CACHE_NAME = 'acg-countdown-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'acg-countdown-v2';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
