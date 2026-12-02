@@ -1,9 +1,9 @@
-name: Sync Doujin Events
+name: Sync Events
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # 每 6 小時自動抓取一次最新場次
-  workflow_dispatch:       # 支援在手機上點擊按鈕立即抓取
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,118 +13,62 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Install BeautifulSoup
-        run: pip install beautifulsoup4
-
-      - name: Scrape doujin.com.tw events
-        run: |
+      - run: pip install beautifulsoup4
+      - run: |
           python3 - << 'EOF'
-          import json
-          import re
-          import urllib.request
-          from datetime import datetime
+          import hashlib, json, re, urllib.request, xml.etree.ElementTree as ET
+          from datetime import datetime, timezone, timedelta
           from pathlib import Path
           from bs4 import BeautifulSoup
 
-          URL = "https://www.doujin.com.tw/events/alist"
-          DATA_PATH = Path("events.json")
+          RSS_FEEDS = ["https://natalie.mu/music/feed/news", "https://natalie.mu/comic/feed/news"]
+          PATH = Path("events.json")
+          db = {e["id"]: e for e in json.loads(PATH.read_text("utf-8"))} if PATH.exists() else {}
+          now = datetime.now(timezone.utc)
 
-          req = urllib.request.Request(
-              URL,
-              headers={
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-                  "Accept-Language": "zh-TW,zh;q=0.9",
-              },
-          )
-          html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
-          soup = BeautifulSoup(html, "html.parser")
+          for url in RSS_FEEDS:
+              try:
+                  root = ET.fromstring(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read())
+                  for n in [x for x in root.iter() if x.tag.endswith(("item", "entry"))]:
+                      title = next((c.text.strip() for c in n if c.tag.endswith("title") and c.text), "")
+                      link = next(((c.text or c.attrib.get("href", "")).strip() for c in n if c.tag.endswith("link")), "")
+                      desc = re.sub(r"<[^>]+>", " ", next((c.text for c in n if c.tag.endswith(("description", "summary", "content")) and c.text), "")).strip()
+                      txt = f"{title} {desc}"
+                      if not re.search(r"(ライブ|ツアー|公演|開催|フェス|イベント|演唱會|見面會|同人|Cosplay|展覽)", txt, re.I): continue
+                      m1, m2 = re.search(r"(202\d)[-/.年](\d{1,2})[-/.月](\d{1,2})", txt), re.search(r"(\d{1,2})月(\d{1,2})日", txt)
+                      if not (m1 or m2): continue
+                      mo, d = int((m1 or m2).group(2 if m1 else 1)), int((m1 or m2).group(3 if m1 else 2))
+                      y = int(m1.group(1)) if m1 else now.year + (1 if mo < now.month else 0)
+                      cat = "cosplay" if re.search(r"cos|外拍|acosta", txt, re.I) else ("jpop" if re.search(r"ライブ|ツアー|公演|演唱會|見面會", txt, re.I) or "music" in url else "anime")
+                      mt = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", txt)
+                      is_jp = ".jp" in url or bool(re.search(r"[\u3040-\u30ff]", title))
+                      iso = f"{y:04d}-{mo:02d}-{d:02d}T{mt.group(1).zfill(2)+':'+mt.group(2) if mt else ('18:00' if cat=='jpop' else '10:30')}:00{'+09:00' if is_jp else '+08:00'}"
+                      if datetime.fromisoformat(iso) < now - timedelta(days=1): continue
+                      mv = re.search(r"([^\s、。，「」【】()（）]+?(?:大巨蛋|小巨蛋|Zepp|武道館|ドーム|アリーナ|ホール|展示場|體育館|爭艷館|世貿|駁二|文創園區|會館))", txt)
+                      eid = "rss-" + hashlib.md5((link or title).encode()).hexdigest()[:10]
+                      db[eid] = {"id": eid, "title": title, "category": cat, "stageLabel": "RSS 情報", "targetIso": iso, "localTimezone": "Asia/Tokyo" if is_jp else "Asia/Taipei", "venue": mv.group(1) if mv else ("日本會場" if is_jp else "台灣會場"), "city": "日本" if is_jp else "台灣", "sourceUrl": link, "note": desc[:60]}
+              except Exception: pass
 
-          grouped = {}
-          for a in soup.find_all("a", href=re.compile(r"/events/info/(\d+)")):
-              m_id = re.search(r"/events/info/(\d+)", a["href"])
-              if not m_id:
-                  continue
-              eid = m_id.group(1)
-              text = a.get_text(" ", strip=True)
-              entry = grouped.setdefault(eid, {"title": "", "node": a})
-              if len(text) > len(entry["title"]) and text not in ("詳細", "詳細資訊", "更多"):
-                  entry["title"] = text
-                  entry["node"] = a
+          try:
+              soup = BeautifulSoup(urllib.request.urlopen(urllib.request.Request("https://www.doujin.com.tw/events/alist", headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read().decode("utf-8", "ignore"), "html.parser")
+              for a in soup.find_all("a", href=re.compile(r"/events/info/(\d+)")):
+                  eid, title = re.search(r"/events/info/(\d+)", a["href"]).group(1), a.get_text(strip=True)
+                  if len(title) < 3 or title in ("詳細", "詳細資訊"): continue
+                  blk = a.parent.parent.get_text(" ", strip=True) if a.parent and a.parent.parent else ""
+                  md = re.search(r"(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})", blk)
+                  if not md: continue
+                  city = next((c.replace("臺", "台") for c in ["台北","臺北","新北","桃園","新竹","台中","臺中","台南","臺南","高雄"] if c in blk), "台灣")
+                  db[f"dj-{eid}"] = {"id": f"dj-{eid}", "title": title, "category": "cosplay" if re.search(r"cos|外拍", title+blk, re.I) else "anime", "stageLabel": "開場", "targetIso": f"{int(md.group(1)):04d}-{int(md.group(2)):02d}-{int(md.group(3)):02d}T10:30:00+08:00", "localTimezone": "Asia/Taipei", "venue": f"{city}會場（詳見官網）", "city": city, "sourceUrl": f"https://www.doujin.com.tw/events/info/{eid}", "note": "台灣同人誌中心"}
+          except Exception: pass
 
-          existing = {}
-          if DATA_PATH.exists():
-              existing = {e["id"]: e for e in json.loads(DATA_PATH.read_text(encoding="utf-8"))}
-
-          cities = ["台北", "臺北", "新北", "桃園", "新竹", "台中", "臺中", "台南", "臺南", "高雄", "基隆", "宜蘭", "花蓮", "屏東", "彰化", "嘉義"]
-          added_count = 0
-
-          for eid, info in grouped.items():
-              title = info["title"]
-              if not title:
-                  continue
-
-              container = info["node"]
-              block_text = ""
-              for _ in range(5):
-                  if container.parent is None:
-                      break
-                  container = container.parent
-                  txt = container.get_text(" ", strip=True)
-                  if re.search(r"20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}", txt):
-                      block_text = txt
-                      break
-
-              m_date = re.search(r"(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})", block_text)
-              if not m_date:
-                  continue
-
-              y, mo, d = int(m_date.group(1)), int(m_date.group(2)), int(m_date.group(3))
-              target_iso = f"{y:04d}-{mo:02d}-{d:02d}T10:30:00+08:00"
-
-              city = "台灣"
-              for c in cities:
-                  if c in block_text:
-                      city = c.replace("臺", "台")
-                      break
-
-              venue = "詳見台灣同人誌中心公告"
-              m_venue = re.search(r"([^\s｜|/]+?(?:體育館|爭艷館|世貿|展覽館|巨蛋|駁二|文創園區|文化中心|活動中心|廣場|大學|飯店|會館))", block_text)
-              if m_venue:
-                  venue = m_venue.group(1)
-              elif city != "台灣":
-                  venue = f"{city}活動會場（詳見官網）"
-
-              cat = "cosplay" if re.search(r"cos|外拍|攝影", title + block_text, re.I) else "anime"
-              ev_id = f"doujin-{eid}"
-
-              existing[ev_id] = {
-                  "id": ev_id,
-                  "title": title,
-                  "category": cat,
-                  "stageLabel": "活動開場",
-                  "targetIso": target_iso,
-                  "localTimezone": "Asia/Taipei",
-                  "venue": venue,
-                  "city": city,
-                  "sourceUrl": f"https://www.doujin.com.tw/events/info/{eid}",
-                  "note": "自動同步自台灣同人誌中心"
-              }
-              added_count += 1
-
-          sorted_list = sorted(existing.values(), key=lambda x: datetime.fromisoformat(x["targetIso"]).timestamp())
-          DATA_PATH.write_text(json.dumps(sorted_list, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(f"成功抓取並同步 {added_count} 筆台灣同人誌中心活動。")
+          PATH.write_text(json.dumps(sorted(db.values(), key=lambda x: datetime.fromisoformat(x["targetIso"]).timestamp()), ensure_ascii=False, indent=2) + "\n", "utf-8")
           EOF
-
-      - name: Commit and push updated events.json
-        run: |
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add events.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: sync doujin.com.tw events"
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: sync events"
           git push
