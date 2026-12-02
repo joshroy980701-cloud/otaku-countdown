@@ -73,7 +73,7 @@
   },
   {
     "id": "rss-053bc12aa1",
-    "title": "2027 TXT高雄演唱會12/12開賣！拓元售票時間、票價、座位圖一次看－活動旅遊全攻略 - 商周",
+    "title": "2027 TXT高雄演唱會12/12開賣！拓元售票時間、票價、座位圖一次看－活動旅遊全攻略｜商周 - 商周",
     "category": "jpop",
     "stageLabel": "RSS 情報",
     "targetIso": "2026-12-12T18:00:00+08:00",
@@ -81,7 +81,19 @@
     "venue": "台灣會場（詳見原文）",
     "city": "台灣",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1lU2k4ZVhzQzZoTnZnc0lrX1FNaDFKdlh3MTNjN2h1QVpWbVoyRi1BWUkxdTlDZDdqcWprTWZKbl9XcTRWNjVKcFVYU3FuOFRwNlNaQURjYUdEd3ZEWTJQYWpn?oc=5",
-    "note": "2027 TXT高雄演唱會12/12開賣！拓元售票時間、票價、座位圖一次看－活動旅遊全攻略 &nbsp;&nbsp; 商"
+    "note": "2027 TXT高雄演唱會12/12開賣！拓元售票時間、票價、座位圖一次看－活動旅遊全攻略｜商周 &nbsp;&nbsp"
+  },
+  {
+    "id": "rss-6e7c9055d5",
+    "title": "12/18【クリスマス特別企画】立教生によるトークライブ＆チャット交流イベント＠YouTubeライブを開催します（要事前申込み） - 立教大学",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2026-12-18T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zcDdwMFFOTDVWeVRUNUtELVQydXVMa0hEZ0Z5QmVyb0Z6elBCNzJlemUzSVlvRmEyZzVjQzVwSVJfUUI0M2NRMU1iQXdrbEtKVW1rc3ZuVC1CMnpuamlubFlmT3BWaFhNT0o3bWlnc1h3eVpmT2c?oc=5",
+    "note": "12/18【クリスマス特別企画】立教生によるトークライブ＆チャット交流イベント＠YouTubeライブを開催します（要事前"
   },
   {
     "id": "acosta-12",
@@ -94,6 +106,18 @@
     "city": "東京",
     "sourceUrl": "https://acosta.jp/",
     "note": "12/19–12/20 舉辦，提前入場票 09:30 入場"
+  },
+  {
+    "id": "rss-e1ebe13bd1",
+    "title": "アドベンチャーワールドでヒゲパパに会おう！１２月１９日（土）・２０日（日）「ヒゲパパ２０２６ クリスマスライブ」を開催いたします！ - アドベンチャーワールド",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2026-12-19T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CQnA5a056QkZBZXozb3NMTEh3TW02OGVsYTIwenB0amgxN3BfM3hDZHowVHdxMk56SGtGWloxTFVsNE82cHMxVEFHbllqSmwwNmhSSFFOMjV6Zw?oc=5",
+    "note": "アドベンチャーワールドでヒゲパパに会おう！１２月１９日（土）・２０日（日）「ヒゲパパ２０２６ クリスマスライブ」を開催い"
   },
   {
     "id": "yonezu-tw",
@@ -118,6 +142,30 @@
     "city": "東京",
     "sourceUrl": "https://www.comiket.co.jp/",
     "note": "12/29–12/31 三日開催，需預先購買入場手環或電子票"
+  },
+  {
+    "id": "rss-5e5caddc15",
+    "title": "DOBERMAN INFINITY、12/31に大阪・なんばHatchでカウントダウンライブ開催決定 - 音楽業界総合情報サイト",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2026-12-31T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9DZVdhaWZlWFliSl9WRk1wSzNlX3duQXdvTWZsTjJvVEJIUWR6ZWN3c2hzQmFkVUhBaW5RcDZIUmpMRXMtX1J0aWNKZ0Zwa3FVYlE?oc=5",
+    "note": "DOBERMAN INFINITY、12/31に大阪・なんばHatchでカウントダウンライブ開催決定 &nbsp;&nb"
+  },
+  {
+    "id": "rss-388aca064f",
+    "title": "12月31日(木)『東急ジルベスターコンサート2026-2027』ライブビューイング開催決定！ - １０９シネマズ",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2026-12-31T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1wdVlIWFN3cFpMTC13S0R4UjNza3JqUGRodGJwZ3dReXE4Q1ZvM3Y0MUVJbkw2MDNRUmxyQ2g0RDdDTU1obTFEQklzSlJOYTA?oc=5",
+    "note": "12月31日(木)『東急ジルベスターコンサート2026-2027』ライブビューイング開催決定！ &nbsp;&nbsp;"
   },
   {
     "id": "rss-187a656ec2",
@@ -154,6 +202,18 @@
     "city": "台北",
     "sourceUrl": "https://www.yoasobi-music.jp/",
     "note": "15:00 開放入場、18:00 開演（1/9–1/10 兩場）"
+  },
+  {
+    "id": "rss-04a23ce1e2",
+    "title": "「乃木坂スター誕生！SIX LIVE」第2弾が2027年1月16日(土)・17日(日)に開催決定！ - 乃木坂46公式サイト",
+    "category": "anime",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-01-16T10:30:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAwNXNlRHNqYUF1ZVEwTjVRbndOVGhuTVF3X0dZN3FVNFhYelhpNDZCdnlfQ29HZEN1MFlHQk1IZ3NLenFMcmhjVGlHdG8wam9ub0ZXOEM3Z3VpVU1nTDFtVQ?oc=5",
+    "note": "「乃木坂スター誕生！SIX LIVE」第2弾が2027年1月16日(土)・17日(日)に開催決定！ &nbsp;&nbs"
   },
   {
     "id": "rss-44a8af900d",
@@ -240,6 +300,18 @@
     "note": "KATSEYE台灣演唱會2027！2/14桃園會展中心首度登台，拓元售票時間搶票一次看 &nbsp;&nbsp; Mar"
   },
   {
+    "id": "rss-5230f0e5ef",
+    "title": "【ストリーマー部門】所属VTuber6名が出演する3Dライブ REJECT Fes. Vol.1 “Shine as One” を2月22日（月）にKT Zepp Yokohamaで開催 - REJECT",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-02-22T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMizwJBVV95cUxQN3lXRUFSRnFfNHRNNUhQLUZWbU01VzVRU2JuRHU5MngzdThMNEp3UUMxYkVvTWM5R21GbEFOLUw3MHpHemJ4QklOOEdJT1FJbXQySUZCaDBMTDlwNk5jNkZQNUtBVGJOLWZzeFpiVklJUklsU3hzd0lyTGZPNnQ3dGtuUUh1TUhJMEFqZWtWdE4wb3l6d2cxcWRPYnlMV1Z3anFLMXI5Tlk3ZklXZnZ1QXJlMVZFUGdNeUhtckFuMGZBWTl6T1N5NFZla0VyR0JVRDBIM0lUMmJQb0tINGRjQU43b05FNUdrWjNockYzcVpDVTNBb28zbDh2VnZaMEM2bWlTbkZZMFA4bExGV3N4ZE9lVXBLNUxFRWZGQUZGUk1fVERiLV9RLWE5Qi1aWVZ5QzZVOFpfVlZGMlBhcTF3QWdJU2VKakJhVHNscmdmVQ?oc=5",
+    "note": "【ストリーマー部門】所属VTuber6名が出演する3Dライブ REJECT Fes. Vol.1 “Shine as O"
+  },
+  {
     "id": "rss-984eedea6b",
     "title": "零 1st Album 2027/2/24(水)Release!! 2/25(木)川崎CLUB CITTA'でリリース記念ライブ開催！ - LDH",
     "category": "jpop",
@@ -288,6 +360,30 @@
     "note": "「SideM」と「アイナナ」のコラボライブ「Jupiter × TRIGGER F@NTASTIC VISIBLIVE "
   },
   {
+    "id": "rss-b1d1c0965a",
+    "title": "【SideM】「アイドルマスター SideM×アイドリッシュセブン」初のコラボライブイベント『Jupiter × TRIGGER F@NTASTIC VISIBLIVE FES \"JubilanT\"』2027年5月8日(土)・5月9日(日)に開催決定！ - アイドルマスター",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-05-08T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5PY2JmQkxmNlRpNk5oY09hMFg3Zmw4RkptekY4MzFGa2xRMmpKdDNxOGtMS3EwbS0wZHRzdWV4TW5OSWJsb0k5eW1qRFRyQkQ0MWplMzlvUQ?oc=5",
+    "note": "【SideM】「アイドルマスター SideM×アイドリッシュセブン」初のコラボライブイベント『Jupiter × TRI"
+  },
+  {
+    "id": "rss-aa3a3dfb89",
+    "title": "HALLEY、アジアツアー『Born with Love Asia Tour 2027』開催決定！ 東京公演は5月9日（日）渋谷WWW X - USENの音楽情報サイト",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-05-09T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQM1VLLTRqcGdWX2g3aGRlUDRyclRDd0pfYzBhOVljcmIxellUd1pkZ1lnejZ0cEJseklVQ0poY1RycE5EQjBzMWQtWThGbldGQ0JzUlRUUmNLY0h4NFEtSy1lN1pkRFJvYmZjdDJzdGxCNERvYkxiOXM0andLQ25xWWhtUVdoNkdxc3dv?oc=5",
+    "note": "HALLEY、アジアツアー『Born with Love Asia Tour 2027』開催決定！ 東京公演は5月9日（"
+  },
+  {
     "id": "rss-bb804ffd93",
     "title": "NMIXX演唱會2026高雄站｜5/14拓元售票！票價、座位圖、搶票攻略總整理 - TVBS新聞",
     "category": "jpop",
@@ -310,6 +406,18 @@
     "city": "台灣",
     "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUl8zb0t3SmFuMDBUZFdjMGhGTmtKeDU3MVJBeUZWQ3VwRGQ2alR2b0ZMdEszU1VwdmJENFNFMVVrcXZGejRzRVRDV2kxOVZKaU5CMGVIeGZuVy11YmxpTVNITzRoUzdJRzRsdlVHMkY2X0VFazBHYU9lemlQZ3djWkRJVlFkTlRyNkZpd3FnUWRGcXB1?oc=5",
     "note": "2026台北「acosta!」攻略！5/16、17登場松菸：門票+Cosplay活動+出席攤位一次看 &nbsp;&nb"
+  },
+  {
+    "id": "rss-d4b96a5b99",
+    "title": "NOMELON NOLEMON 自身最大規模となるワンマンライブ「DOCUMENTARIUM 2027」を2027年5月16日（日）SGCホール有明にて開催決定！オフィシャル先行受付が11月3日（火・祝）21:00～ スタート！ - ソニーミュージックオフィシャルサイト",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-05-16T21:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "SGCホール",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE41VnpqY29tc1JFRUY1ZmNLLUF4TjluTlY5Y3dLTDBHMi1YUlNwSzRsY2cwcmZBMzA4UjYtREp2NVBpMWR1akpuSXA5aU51RW42UC1LR2p2SF9hTEJDSGEzbmRoZnRWczJV?oc=5",
+    "note": "NOMELON NOLEMON 自身最大規模となるワンマンライブ「DOCUMENTARIUM 2027」を2027年5月"
   },
   {
     "id": "rss-c7a57543d5",
@@ -337,7 +445,7 @@
   },
   {
     "id": "rss-cff00cf5da",
-    "title": "K-SPARK演唱會》GD、泰妍5/30高雄世運開唱！售票、入場資訊、卡司陣容一次看－活動旅遊全攻略｜商周 - 商周",
+    "title": "K-SPARK演唱會》GD、泰妍5/30高雄世運開唱！售票、入場資訊、卡司陣容一次看－活動旅遊全攻略 - 商周",
     "category": "jpop",
     "stageLabel": "RSS 情報",
     "targetIso": "2027-05-30T18:00:00+08:00",
@@ -345,7 +453,7 @@
     "venue": "台灣會場（詳見原文）",
     "city": "台灣",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5FcGhuZW0xbGhzVDJHazNtTm5wenBST1M2NTNZM2pfakY3a3hDbXN2eWltdnk3OEd1OUZhaDhHVzEwcUU1eHhabGlkQUhjNFNJYmlSVGhUaDJPWDZYdFJKY0h3?oc=5",
-    "note": "K-SPARK演唱會》GD、泰妍5/30高雄世運開唱！售票、入場資訊、卡司陣容一次看－活動旅遊全攻略｜商周 &nbsp;"
+    "note": "K-SPARK演唱會》GD、泰妍5/30高雄世運開唱！售票、入場資訊、卡司陣容一次看－活動旅遊全攻略 &nbsp;&nb"
   },
   {
     "id": "rss-e31154f9a8",
@@ -420,6 +528,42 @@
     "note": "【イベント詳細】10月20日(火)開催「Spicy Sessions -THE LIVE- 2026」｜インフォメーショ"
   },
   {
+    "id": "rss-d53598e110",
+    "title": "日本音樂鬼才「藤井風」台灣演唱會唱進高雄！10/31登上高雄世運，搶票時間＆票價座位圖全公開 - ELLE",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-10-31T18:00:00+08:00",
+    "localTimezone": "Asia/Taipei",
+    "venue": "台灣會場（詳見原文）",
+    "city": "台灣",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQakVtLTVQT1BXLTJYaFM2c25BT0xISU1QVjRNT0lUc0hhX3BwdGpnVmFvc1FLTE5Ed1VUQjhUS204NlA5TTZFN2RhWkVRS01zdnFMT2JQaVJoYkdMWHRWQjdWYUpETFJFSnJLbkJqOUlGTnZFR2UwSUJyQ2MwZHdUbFB3?oc=5",
+    "note": "日本音樂鬼才「藤井風」台灣演唱會唱進高雄！10/31登上高雄世運，搶票時間＆票價座位圖全公開 &nbsp;&nbsp; "
+  },
+  {
+    "id": "rss-a98dd7f00b",
+    "title": "11/4(水)19時より、「ANISAMA FUKUOKA 2027」開催発表会放送決定！ - Animelo Summer Live 2026",
+    "category": "anime",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-11-04T10:30:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9uMFRDSjdpMnhWeVR3ZG9mYXpHUkdKQW1ub1B2U3hVdU5XeFpYOUd3dzRENXd4dlNEc2FWSkpVVWxmTVJWYW5FeWVZYW0xMXNPWHlyeWFzOU9OVG9NWkE?oc=5",
+    "note": "11/4(水)19時より、「ANISAMA FUKUOKA 2027」開催発表会放送決定！ &nbsp;&nbsp; A"
+  },
+  {
+    "id": "rss-46e223bba4",
+    "title": "【11/21(土)長野戦】シンガーソングライター斉藤省悟さん ゲストライブ開催 - ガイナーレ鳥取 オフィシャルサイト",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-11-21T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE11NFNPNW54TElIMVVTQmJ1UmVGWExqcWZweGdVTTRfMktoMklueFMyTk54c2RZaEJENUtwNTlBM2dPUDNPUUVEYzl0dVNfeXFVNlBPRzZBWQ?oc=5",
+    "note": "【11/21(土)長野戦】シンガーソングライター斉藤省悟さん ゲストライブ開催 &nbsp;&nbsp; ガイナーレ鳥取"
+  },
+  {
     "id": "rss-da4fbaa05c",
     "title": "【TiCA27】聲優歌手佐佐木李子 明年 1 月登台北國際動漫節舉辦見面會 活動門票 11/21 啟售 - GNN 新聞網",
     "category": "jpop",
@@ -430,6 +574,18 @@
     "city": "台灣",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ZbUdlYVpDa3F2SzN5Zmh4NHN2d09ic3V3WlVLVWZYQlp2RWphOVNfekpGMXBzanBwcC1oN0JqSHV5YXd1d3EyS2VfNU9oSnoza0MxY0YxUDQ?oc=5",
     "note": "【TiCA27】聲優歌手佐佐木李子 明年 1 月登台北國際動漫節舉辦見面會 活動門票 11/21 啟售 &nbsp;&n"
+  },
+  {
+    "id": "rss-0ebb3060d1",
+    "title": "声優・アーティスト 岡咲美保 2027年開催 2ndライブツアー タイトル＆キャンペーン公開！ 11月22日開催 ファンクラブイベント ビジュアルも公開！ - USENの音楽情報サイト",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-11-22T18:00:00+09:00",
+    "localTimezone": "Asia/Tokyo",
+    "venue": "日本會場（詳見原文）",
+    "city": "日本",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBXd0piVU9DRzV6U3BNSHF0WVVDeUJSbUJkQU14ckxoRGdLckU4eHdzMkxrajdaYUo0ZHRfQlVxR3lhOG1tcEdvVDZtSXdKMUJRNnB5NFUyTE1oT0EtYkFvU0Z1WWo?oc=5",
+    "note": "声優・アーティスト 岡咲美保 2027年開催 2ndライブツアー タイトル＆キャンペーン公開！ 11月22日開催 ファン"
   },
   {
     "id": "rss-5483a687d6",
