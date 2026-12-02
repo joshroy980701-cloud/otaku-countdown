@@ -134,19 +134,19 @@
     };
     const fmt = (iso, tz) => new Intl.DateTimeFormat("zh-TW", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short" }).format(new Date(iso));
 
-    function parseRss(xml, url) {
+    function parseRssItems(items, url) {
       const now = new Date(), out = [];
-      new DOMParser().parseFromString(xml, "text/xml").querySelectorAll("item,entry").forEach((el, i) => {
-        const title = el.querySelector("title")?.textContent?.trim() || "";
-        const linkEl = el.querySelector("link");
-        const link = (linkEl?.textContent || linkEl?.getAttribute("href") || "").trim();
-        const desc = (el.querySelector("description,summary,content")?.textContent || "").replace(/<[^>]+>/g, " ").trim();
+      items.forEach((el, i) => {
+        const title = (el.title || "").trim();
+        const link = (el.link || "").trim();
+        const desc = (el.description || el.content || "").replace(/<[^>]+>/g, " ").trim();
         const txt = `${title} ${desc}`;
         if (!/(ライブ|ツアー|公演|開催|フェス|イベント|演唱會|見面會|同人|Cosplay|展覽|祭|CWT|FF|acosta)/i.test(txt)) return;
 
-        const m1 = txt.match(/(202\d)[-/.年](\d{1,2})[-/.月](\d{1,2})/), m2 = txt.match(/(\d{1,2})月(\d{1,2})日/);
+        const m1 = txt.match(/(202\d)[-/.年](\d{1,2})[-/.月](\d{1,2})/), m2 = txt.match(/(\d{1,2})[月/](\d{1,2})日?/);
         if (!m1 && !m2) return;
         const mo = +(m1 ? m1[2] : m2[1]), d = +(m1 ? m1[3] : m2[2]);
+        if (mo < 1 || mo > 12 || d < 1 || d > 31) return;
         const y = m1 ? +m1[1] : now.getFullYear() + (mo < now.getMonth() + 1 ? 1 : 0);
         const category = /cos|外拍|acosta/i.test(txt) ? "cosplay" : (/ライブ|ツアー|公演|演唱會|見面會/i.test(txt) || url.includes("music") ? "jpop" : "anime");
         const mt = txt.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
@@ -167,10 +167,13 @@
 
     async function syncAll() {
       $("status").textContent = "⏳ 同步中...";
-      try { const r = await fetch(`./events.json?t=${Date.now()}`); if (r.ok) baseList = await r.json(); } catch {}
+      try { const r = await fetch(`./events.json?t=${Date.now()}`, { cache: "no-store" }); if (r.ok) baseList = await r.json(); } catch {}
       rssList = [];
       for (const u of (localStorage.getItem("ev_rss") || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean)) {
-        try { const d = await (await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(u)}`)).json(); if (d.contents) rssList.push(...parseRss(d.contents, u)); } catch {}
+        try {
+          const d = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(u)}`)).json();
+          if (d.status === "ok" && d.items) rssList.push(...parseRssItems(d.items, u));
+        } catch {}
       }
       csvList = [];
       const csvU = localStorage.getItem("ev_csv");
@@ -183,7 +186,7 @@
           }).filter(Boolean);
         } catch {}
       }
-      $("status").textContent = `已同步 ${allEvents().length} 筆場次`;
+      $("status").textContent = `已同步 ${allEvents().length} 筆（雲端 ${baseList.length} / RSS ${rssList.length}）`;
       render();
     }
 
