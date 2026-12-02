@@ -1,9 +1,9 @@
-name: Sync Public Events
+name: Sync Doujin Events
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
-  workflow_dispatch:
+    - cron: '0 */6 * * *' # 每 6 小時自動抓取一次最新場次
+  workflow_dispatch:       # 支援在手機上點擊按鈕立即抓取
 
 permissions:
   contents: write
@@ -13,69 +13,118 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch public iCal feeds and merge into events.json
+
+      - name: Install BeautifulSoup
+        run: pip install beautifulsoup4
+
+      - name: Scrape doujin.com.tw events
         run: |
           python3 - << 'EOF'
-          import json, re, urllib.request
+          import json
+          import re
+          import urllib.request
           from datetime import datetime
           from pathlib import Path
+          from bs4 import BeautifulSoup
 
-          # 可在此填入任何網路上公開的 Google 日曆或主辦單位 .ics 網址
-          # 格式: ("分類代碼", "預設時區偏移", "預設城市", "公開 .ics 網址")
-          PUBLIC_FEEDS = [
-              # 範例（取消註解並填入真實公開日曆網址即可自動同步）：
-              # ("anime", "+09:00", "東京", "https://calendar.google.com/calendar/ical/你的日曆ID/public/basic.ics"),
-          ]
+          URL = "https://www.doujin.com.tw/events/alist"
+          DATA_PATH = Path("events.json")
 
-          data_path = Path("events.json")
-          events = {e["id"]: e for e in json.loads(data_path.read_text(encoding="utf-8"))}
+          req = urllib.request.Request(
+              URL,
+              headers={
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                  "Accept-Language": "zh-TW,zh;q=0.9",
+              },
+          )
+          html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
+          soup = BeautifulSoup(html, "html.parser")
 
-          for cat, offset, city, url in PUBLIC_FEEDS:
-              try:
-                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                  raw = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", errors="ignore")
-                  raw = re.sub(r"\r?\n[ \t]", "", raw)
-                  for block in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", raw, re.S):
-                      uid = re.search(r"UID:(.+)", block)
-                      title = re.search(r"SUMMARY:(.+)", block)
-                      dt = re.search(r"DTSTART(?:;TZID=([^:]+))?:(\d{8}(?:T\d{6}Z?)?)", block)
-                      loc = re.search(r"LOCATION:(.+)", block)
-                      link = re.search(r"URL:(.+)", block)
-                      if not (uid and title and dt):
-                          continue
-                      d_str = dt.group(2)
-                      if len(d_str) == 8:
-                          iso = f"{d_str[:4]}-{d_str[4:6]}-{d_str[6:8]}T10:00:00{offset}"
-                      elif d_str.endswith("Z"):
-                          iso = f"{d_str[:4]}-{d_str[4:6]}-{d_str[6:8]}T{d_str[9:11]}:{d_str[11:13]}:{d_str[13:15]}+00:00"
-                      else:
-                          iso = f"{d_str[:4]}-{d_str[4:6]}-{d_str[6:8]}T{d_str[9:11]}:{d_str[11:13]}:{d_str[13:15]}{offset}"
-                      ev_id = "ical-" + re.sub(r"[^a-zA-Z0-9_-]", "", uid.group(1))[:32]
-                      events[ev_id] = {
-                          "id": ev_id,
-                          "title": title.group(1).strip(),
-                          "category": cat,
-                          "stageLabel": "公開排程",
-                          "targetIso": iso,
-                          "localTimezone": "Asia/Tokyo" if offset == "+09:00" else "Asia/Taipei",
-                          "venue": loc.group(1).strip() if loc else "詳見官方公告",
-                          "city": city,
-                          "sourceUrl": link.group(1).strip() if link else "",
-                          "note": "由網路公開行事曆自動同步"
-                      }
-              except Exception as err:
-                  print(f"Skip {url}: {err}")
+          grouped = {}
+          for a in soup.find_all("a", href=re.compile(r"/events/info/(\d+)")):
+              m_id = re.search(r"/events/info/(\d+)", a["href"])
+              if not m_id:
+                  continue
+              eid = m_id.group(1)
+              text = a.get_text(" ", strip=True)
+              entry = grouped.setdefault(eid, {"title": "", "node": a})
+              if len(text) > len(entry["title"]) and text not in ("詳細", "詳細資訊", "更多"):
+                  entry["title"] = text
+                  entry["node"] = a
 
-          sorted_list = sorted(events.values(), key=lambda x: datetime.fromisoformat(x["targetIso"]).timestamp())
-          data_path.write_text(json.dumps(sorted_list, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          existing = {}
+          if DATA_PATH.exists():
+              existing = {e["id"]: e for e in json.loads(DATA_PATH.read_text(encoding="utf-8"))}
+
+          cities = ["台北", "臺北", "新北", "桃園", "新竹", "台中", "臺中", "台南", "臺南", "高雄", "基隆", "宜蘭", "花蓮", "屏東", "彰化", "嘉義"]
+          added_count = 0
+
+          for eid, info in grouped.items():
+              title = info["title"]
+              if not title:
+                  continue
+
+              container = info["node"]
+              block_text = ""
+              for _ in range(5):
+                  if container.parent is None:
+                      break
+                  container = container.parent
+                  txt = container.get_text(" ", strip=True)
+                  if re.search(r"20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}", txt):
+                      block_text = txt
+                      break
+
+              m_date = re.search(r"(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})", block_text)
+              if not m_date:
+                  continue
+
+              y, mo, d = int(m_date.group(1)), int(m_date.group(2)), int(m_date.group(3))
+              target_iso = f"{y:04d}-{mo:02d}-{d:02d}T10:30:00+08:00"
+
+              city = "台灣"
+              for c in cities:
+                  if c in block_text:
+                      city = c.replace("臺", "台")
+                      break
+
+              venue = "詳見台灣同人誌中心公告"
+              m_venue = re.search(r"([^\s｜|/]+?(?:體育館|爭艷館|世貿|展覽館|巨蛋|駁二|文創園區|文化中心|活動中心|廣場|大學|飯店|會館))", block_text)
+              if m_venue:
+                  venue = m_venue.group(1)
+              elif city != "台灣":
+                  venue = f"{city}活動會場（詳見官網）"
+
+              cat = "cosplay" if re.search(r"cos|外拍|攝影", title + block_text, re.I) else "anime"
+              ev_id = f"doujin-{eid}"
+
+              existing[ev_id] = {
+                  "id": ev_id,
+                  "title": title,
+                  "category": cat,
+                  "stageLabel": "活動開場",
+                  "targetIso": target_iso,
+                  "localTimezone": "Asia/Taipei",
+                  "venue": venue,
+                  "city": city,
+                  "sourceUrl": f"https://www.doujin.com.tw/events/info/{eid}",
+                  "note": "自動同步自台灣同人誌中心"
+              }
+              added_count += 1
+
+          sorted_list = sorted(existing.values(), key=lambda x: datetime.fromisoformat(x["targetIso"]).timestamp())
+          DATA_PATH.write_text(json.dumps(sorted_list, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"成功抓取並同步 {added_count} 筆台灣同人誌中心活動。")
           EOF
-      - name: Commit updated events.json
+
+      - name: Commit and push updated events.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add events.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: sync public events"
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: sync doujin.com.tw events"
           git push
