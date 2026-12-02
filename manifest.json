@@ -1,7 +1,6 @@
 {
   "name": "ACG & J-POP 活動倒數站",
   "short_name": "ACG倒數",
-  "description": "日本動漫展、Cosplay 場次與 J-POP 演唱會倒數計時器",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -13,13 +12,7 @@
       "src": "icon-512.png",
       "sizes": "192x192 512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
