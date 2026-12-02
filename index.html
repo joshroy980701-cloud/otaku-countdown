@@ -28,8 +28,8 @@
           <h1 class="truncate text-base font-extrabold text-white sm:text-xl">ACG &amp; J-POP 倒數</h1>
         </div>
         <div class="flex shrink-0 items-center gap-1.5">
-          <button id="installAppBtn" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-300">📲 安裝 App</button>
-          <button id="openModalBtn" class="rounded-xl bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white">＋ 新增場次</button>
+          <button id="openFeedBtn" class="rounded-xl border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-semibold text-sky-300">🌐 公開源</button>
+          <button id="openModalBtn" class="rounded-xl bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white">＋ 新增</button>
         </div>
       </div>
 
@@ -55,7 +55,7 @@
     </section>
 
     <div class="mb-4 flex items-center justify-between text-xs">
-      <div id="activeCategoryLabel" class="font-semibold text-slate-300">目前分類：全部活動</div>
+      <div id="syncStatus" class="text-slate-400">正在同步網路公開資料...</div>
       <div class="flex items-center gap-1.5">
         <span class="text-slate-400">時區：</span>
         <select id="tzSelect" class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-slate-200">
@@ -69,7 +69,26 @@
     <main id="eventsGrid" class="grid gap-4 md:grid-cols-2"></main>
   </div>
 
-  <!-- 新增活動彈窗 -->
+  <!-- 連結外部公開資料源（Google 試算表 CSV）彈窗 -->
+  <div id="feedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5 text-sm">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">🌐 連結網路公開資料源</h3>
+        <button id="closeFeedBtn" class="px-2 py-1 text-slate-400">✕</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        支援即時讀取公開的 <strong>Google 試算表（發布為 CSV 網址）</strong>。欄位順序為：<br/>
+        <code class="text-sky-300">活動名稱,分類(anime/cosplay/jpop),階段,ISO時間,場館,城市,官方網址,備註</code>
+      </p>
+      <input type="url" id="sheetUrlInput" placeholder="貼上 https://docs.google.com/spreadsheets/d/.../pub?output=csv" class="mt-3 w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white" />
+      <div class="mt-3 flex justify-between gap-2">
+        <button id="clearFeedBtn" class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300">清除外部連結</button>
+        <button id="saveFeedBtn" class="rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white">儲存並立即同步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 手機新增活動彈窗 -->
   <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
     <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-5">
       <div class="mb-4 flex items-center justify-between">
@@ -94,6 +113,7 @@
           </select>
         </div>
         <input type="text" id="evVenue" required placeholder="舉辦地點 / 場館 *" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white" />
+        <input type="url" id="evSource" placeholder="官方網站 / 售票連結（選填）" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white" />
         <input type="text" id="evNote" placeholder="備註（選填）" class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-white" />
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" id="cancelModalBtn" class="rounded-lg bg-slate-800 px-4 py-2 text-slate-300">取消</button>
@@ -103,45 +123,8 @@
     </div>
   </div>
 
-  <!-- 安裝 App 與圖示下載彈窗 -->
-  <div id="installGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
-    <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-5 text-sm">
-      <h3 class="text-base font-bold text-white">安裝為手機 App 與圖示設定</h3>
-      <ul class="mt-3 space-y-2 text-xs text-slate-300">
-        <li>1. 先點下方按鈕下載 <code class="text-indigo-300">icon-512.png</code> 並上傳至 GitHub 倉庫最外層。</li>
-        <li>2. 若桌面有舊捷徑請先長按移除，再點 Chrome 右上角「⋮」→<strong>「安裝應用程式」</strong>。</li>
-      </ul>
-      <button id="downloadIconPngBtn" class="mt-4 w-full rounded-xl border border-indigo-500/40 bg-indigo-500/15 py-2.5 text-xs font-semibold text-indigo-300">📥 下載 PNG 專用圖示檔 (icon-512.png)</button>
-      <button id="closeGuideBtn" class="mt-2.5 w-full rounded-xl bg-indigo-600 py-2 font-semibold text-white">關閉</button>
-    </div>
-  </div>
-
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-
-    document.getElementById('downloadIconPngBtn').onclick = () => {
-      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
-      const x = c.getContext('2d');
-      const g = x.createLinearGradient(0,0,512,512); g.addColorStop(0,'#3730a3'); g.addColorStop(1,'#020617');
-      x.fillStyle = g; x.fillRect(0,0,512,512);
-      x.beginPath(); x.arc(256,236,132,0,Math.PI*2); x.strokeStyle='#818cf8'; x.lineWidth=22; x.stroke();
-      x.beginPath(); x.moveTo(256,152); x.lineTo(256,236); x.lineTo(316,272); x.strokeStyle='#fff'; x.lineWidth=22; x.lineCap='round'; x.stroke();
-      x.beginPath(); x.arc(256,236,14,0,Math.PI*2); x.fillStyle='#f472b6'; x.fill();
-      x.fillStyle='#c7d2fe'; x.font='bold 46px sans-serif'; x.textAlign='center'; x.fillText('ACG',256,434);
-      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'icon-512.png'; a.click(); });
-    };
-
-    const guideModal = document.getElementById('installGuideModal');
-    document.getElementById('installAppBtn').onclick = () => { guideModal.classList.remove('hidden'); guideModal.classList.add('flex'); };
-    document.getElementById('closeGuideBtn').onclick = () => { guideModal.classList.add('hidden'); guideModal.classList.remove('flex'); };
-
-    const DEFAULT_EVENTS = [
-      { id:"cwt-74", title:"CWT-74《台北場》台灣同人誌販售會", category:"cosplay", stageLabel:"首日開場", targetIso:"2026-12-12T10:30:00+08:00", localTimezone:"Asia/Taipei", venue:"國立臺灣大學綜合體育館 1F/3F/4F", city:"台北", note:"12/12–12/13 雙日舉辦，16:10 截止入場" },
-      { id:"acosta-12", title:"acosta! @ 池袋太陽城 Cosplay 祭典", category:"cosplay", stageLabel:"一般入場", targetIso:"2026-12-19T10:00:00+09:00", localTimezone:"Asia/Tokyo", venue:"池袋陽光城展示廳 B・C・D", city:"東京", note:"12/19–12/20 舉辦，提前入場票 09:30 入場" },
-      { id:"yonezu-tw", title:"米津玄師 臺北大巨蛋演唱會", category:"jpop", stageLabel:"首日開演", targetIso:"2026-12-26T18:00:00+08:00", localTimezone:"Asia/Taipei", venue:"臺北大巨蛋 Taipei Dome", city:"台北", note:"12/26–12/27 連續兩日公演" },
-      { id:"c109", title:"Comic Market 109 (C109) 冬季同人展", category:"anime", stageLabel:"Day 1 開場", targetIso:"2026-12-29T10:30:00+09:00", localTimezone:"Asia/Tokyo", venue:"東京國際展示場 Tokyo Big Sight", city:"東京", note:"12/29–12/31 三日開催，需預先購買入場手環或電子票" },
-      { id:"yoasobi-tw", title:"YOASOBI ASIA TOUR 超惑星 IN TAIPEI", category:"jpop", stageLabel:"首日開演", targetIso:"2027-01-09T18:00:00+08:00", localTimezone:"Asia/Taipei", venue:"臺北大巨蛋 Taipei Dome", city:"台北", note:"15:00 開放入場、18:00 開演（1/9–1/10 兩場）" }
-    ];
 
     const META = {
       all: { label:"全部活動" },
@@ -150,11 +133,59 @@
       jpop: { label:"J-POP 演唱會", cls:"bg-amber-500/15 text-amber-300 border-amber-500/30" }
     };
 
-    const KEY = "otaku_custom_events_v1";
+    const KEY_CUSTOM = "otaku_custom_events_v1";
+    const KEY_SHEET = "otaku_public_sheet_url_v1";
+    let remoteEvents = [];
+    let sheetEvents = [];
     let cat = "all", tzMode = "event";
-    const getCustom = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
-    const getAll = () => [...DEFAULT_EVENTS, ...getCustom()].sort((a,b) => new Date(a.targetIso) - new Date(b.targetIso));
+
+    const getCustom = () => { try { return JSON.parse(localStorage.getItem(KEY_CUSTOM) || "[]"); } catch { return []; } };
+    const getAll = () => {
+      const map = new Map();
+      [...remoteEvents, ...sheetEvents, ...getCustom()].forEach(e => map.set(e.id, e));
+      return Array.from(map.values()).sort((a,b) => new Date(a.targetIso) - new Date(b.targetIso));
+    };
     const fmtTz = (iso, tz) => new Intl.DateTimeFormat("zh-TW", { timeZone:tz, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false, timeZoneName:"short" }).format(new Date(iso));
+
+    function parseCsv(text) {
+      return text.trim().split(/\r?\n/).slice(1).map((line, idx) => {
+        const cols = line.split(",").map(s => s.replace(/^"|"$/g, "").trim());
+        if (cols.length < 5 || !cols[3]) return null;
+        return {
+          id: "sheet-" + idx,
+          title: cols[0],
+          category: ["anime","cosplay","jpop"].includes(cols[1]) ? cols[1] : "anime",
+          stageLabel: cols[2] || "公開場次",
+          targetIso: cols[3],
+          localTimezone: cols[3].includes("+09:00") ? "Asia/Tokyo" : "Asia/Taipei",
+          venue: cols[4],
+          city: cols[5] || "日本/台灣",
+          sourceUrl: cols[6] || "",
+          note: cols[7] || ""
+        };
+      }).filter(Boolean);
+    }
+
+    async function loadPublicSources() {
+      const statusEl = document.getElementById("syncStatus");
+      try {
+        const res = await fetch(`./events.json?t=${Date.now()}`);
+        if (res.ok) remoteEvents = await res.json();
+      } catch {}
+
+      const sheetUrl = localStorage.getItem(KEY_SHEET);
+      if (sheetUrl) {
+        try {
+          const res = await fetch(sheetUrl);
+          if (res.ok) sheetEvents = parseCsv(await res.text());
+        } catch {}
+      } else {
+        sheetEvents = [];
+      }
+
+      statusEl.textContent = `已同步 ${getAll().length} 筆網路公開場次`;
+      render();
+    }
 
     function downloadIcs(id) {
       const ev = getAll().find(i => i.id === id); if (!ev) return;
@@ -165,7 +196,7 @@
     }
 
     function delCustom(id) {
-      localStorage.setItem(KEY, JSON.stringify(getCustom().filter(e => e.id !== id)));
+      localStorage.setItem(KEY_CUSTOM, JSON.stringify(getCustom().filter(e => e.id !== id)));
       render();
     }
 
@@ -176,10 +207,10 @@
         b.querySelector(".count-badge").textContent = c === "all" ? all.length : all.filter(e => e.category === c).length;
       });
       const list = all.filter(e => cat === "all" || e.category === cat);
-      document.getElementById("activeCategoryLabel").textContent = `目前分類：${META[cat].label}（共 ${list.length} 場）`;
       document.getElementById("eventsGrid").innerHTML = list.map(ev => {
         const m = META[ev.category] || META.anime;
         const tz = tzMode === "event" ? ev.localTimezone : tzMode;
+        const infoLink = ev.sourceUrl || `https://www.google.com/search?q=${encodeURIComponent(ev.title + " 時間 地點")}`;
         return `<article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900 p-5" data-iso="${ev.targetIso}">
           <div>
             <div class="mb-2 flex items-center justify-between">
@@ -198,9 +229,12 @@
           </div>
           <div class="mt-4">
             <div class="cd-box"></div>
-            <div class="mt-3 flex justify-between border-t border-slate-800 pt-3 text-xs">
-              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue)}" target="_blank" class="text-indigo-400">Google 地圖導航 →</a>
-              <button onclick="downloadIcs('${ev.id}')" class="rounded bg-slate-800 px-2.5 py-1 text-slate-300">+ 加入行事曆</button>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3 text-xs">
+              <div class="flex items-center gap-3">
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue)}" target="_blank" class="text-indigo-400">📍 地圖</a>
+                <a href="${infoLink}" target="_blank" class="text-sky-400">🌐 ${ev.sourceUrl ? "官方公告" : "搜尋情報"}</a>
+              </div>
+              <button onclick="downloadIcs('${ev.id}')" class="rounded bg-slate-800 px-2.5 py-1 text-slate-300">+ 行事曆</button>
             </div>
           </div>
         </article>`;
@@ -244,6 +278,25 @@
     document.getElementById("openModalBtn").onclick = () => { modal.classList.remove("hidden"); modal.classList.add("flex"); };
     document.getElementById("closeModalBtn").onclick = document.getElementById("cancelModalBtn").onclick = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); };
 
+    const feedModal = document.getElementById("feedModal");
+    document.getElementById("openFeedBtn").onclick = () => {
+      document.getElementById("sheetUrlInput").value = localStorage.getItem(KEY_SHEET) || "";
+      feedModal.classList.remove("hidden"); feedModal.classList.add("flex");
+    };
+    document.getElementById("closeFeedBtn").onclick = () => { feedModal.classList.add("hidden"); feedModal.classList.remove("flex"); };
+    document.getElementById("saveFeedBtn").onclick = () => {
+      const val = document.getElementById("sheetUrlInput").value.trim();
+      if (val) localStorage.setItem(KEY_SHEET, val);
+      feedModal.classList.add("hidden"); feedModal.classList.remove("flex");
+      loadPublicSources();
+    };
+    document.getElementById("clearFeedBtn").onclick = () => {
+      localStorage.removeItem(KEY_SHEET);
+      document.getElementById("sheetUrlInput").value = "";
+      feedModal.classList.add("hidden"); feedModal.classList.remove("flex");
+      loadPublicSources();
+    };
+
     document.getElementById("addEventForm").onsubmit = e => {
       e.preventDefault();
       const [off, tz, city] = document.getElementById("evTz").value.split("|");
@@ -255,14 +308,15 @@
         stageLabel: document.getElementById("evStage").value.trim() || "開演",
         targetIso: `${document.getElementById("evDateTime").value}:00${off}`,
         localTimezone: tz, venue: document.getElementById("evVenue").value.trim(), city,
+        sourceUrl: document.getElementById("evSource").value.trim(),
         note: document.getElementById("evNote").value.trim(), isCustom: true
       });
-      localStorage.setItem(KEY, JSON.stringify(custom));
+      localStorage.setItem(KEY_CUSTOM, JSON.stringify(custom));
       e.target.reset(); modal.classList.add("hidden"); modal.classList.remove("flex");
       render();
     };
 
-    render();
+    loadPublicSources();
     setInterval(tick, 1000);
   </script>
 </body>
