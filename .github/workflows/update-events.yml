@@ -1,6 +1,9 @@
 name: Sync Events
 
 on:
+  push:
+    paths:
+      - '.github/workflows/sync-public-data.yml'
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
@@ -38,10 +41,12 @@ jobs:
                       desc = re.sub(r"<[^>]+>", " ", next((c.text for c in n if c.tag.endswith(("description", "summary", "content")) and c.text), "")).strip()
                       txt = f"{title} {desc}"
                       if not re.search(r"(ライブ|ツアー|公演|開催|フェス|イベント|演唱會|見面會|同人|Cosplay|展覽)", txt, re.I): continue
-                      m1, m2 = re.search(r"(202\d)[-/.年](\d{1,2})[-/.月](\d{1,2})", txt), re.search(r"(\d{1,2})月(\d{1,2})日", txt)
+                      m1 = re.search(r"(202\d)[-/.年](\d{1,2})[-/.月](\d{1,2})", txt)
+                      m2 = re.search(r"(\d{1,2})[月/](\d{1,2})日?", txt)
                       if not (m1 or m2): continue
                       mo, d = int((m1 or m2).group(2 if m1 else 1)), int((m1 or m2).group(3 if m1 else 2))
                       y = int(m1.group(1)) if m1 else now.year + (1 if mo < now.month else 0)
+                      if not (1 <= mo <= 12 and 1 <= d <= 31): continue
                       cat = "cosplay" if re.search(r"cos|外拍|acosta", txt, re.I) else ("jpop" if re.search(r"ライブ|ツアー|公演|演唱會|見面會", txt, re.I) or "music" in url else "anime")
                       mt = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", txt)
                       is_jp = ".jp" in url or bool(re.search(r"[\u3040-\u30ff]", title))
@@ -50,20 +55,29 @@ jobs:
                       mv = re.search(r"([^\s、。，「」【】()（）]+?(?:大巨蛋|小巨蛋|Zepp|武道館|ドーム|アリーナ|ホール|展示場|體育館|爭艷館|世貿|駁二|文創園區|會館))", txt)
                       eid = "rss-" + hashlib.md5((link or title).encode()).hexdigest()[:10]
                       db[eid] = {"id": eid, "title": title, "category": cat, "stageLabel": "RSS 情報", "targetIso": iso, "localTimezone": "Asia/Tokyo" if is_jp else "Asia/Taipei", "venue": mv.group(1) if mv else ("日本會場" if is_jp else "台灣會場"), "city": "日本" if is_jp else "台灣", "sourceUrl": link, "note": desc[:60]}
-              except Exception: pass
+              except Exception as e:
+                  print("RSS err:", e)
 
           try:
               soup = BeautifulSoup(urllib.request.urlopen(urllib.request.Request("https://www.doujin.com.tw/events/alist", headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read().decode("utf-8", "ignore"), "html.parser")
               for a in soup.find_all("a", href=re.compile(r"/events/info/(\d+)")):
-                  eid, title = re.search(r"/events/info/(\d+)", a["href"]).group(1), a.get_text(strip=True)
+                  eid, title = re.search(r"/events/info/(\d+)", a["href"]).group(1), a.get_text(" ", strip=True)
                   if len(title) < 3 or title in ("詳細", "詳細資訊"): continue
-                  blk = a.parent.parent.get_text(" ", strip=True) if a.parent and a.parent.parent else ""
+                  p, blk = a, ""
+                  for _ in range(5):
+                      if not p.parent: break
+                      p = p.parent
+                      t = p.get_text(" ", strip=True)
+                      if re.search(r"20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}", t):
+                          blk = t; break
                   md = re.search(r"(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})", blk)
                   if not md: continue
                   city = next((c.replace("臺", "台") for c in ["台北","臺北","新北","桃園","新竹","台中","臺中","台南","臺南","高雄"] if c in blk), "台灣")
                   db[f"dj-{eid}"] = {"id": f"dj-{eid}", "title": title, "category": "cosplay" if re.search(r"cos|外拍", title+blk, re.I) else "anime", "stageLabel": "開場", "targetIso": f"{int(md.group(1)):04d}-{int(md.group(2)):02d}-{int(md.group(3)):02d}T10:30:00+08:00", "localTimezone": "Asia/Taipei", "venue": f"{city}會場（詳見官網）", "city": city, "sourceUrl": f"https://www.doujin.com.tw/events/info/{eid}", "note": "台灣同人誌中心"}
-          except Exception: pass
+          except Exception as e:
+              print("Doujin err:", e)
 
+          print("Total events:", len(db))
           PATH.write_text(json.dumps(sorted(db.values(), key=lambda x: datetime.fromisoformat(x["targetIso"]).timestamp()), ensure_ascii=False, indent=2) + "\n", "utf-8")
           EOF
       - run: |
