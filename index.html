@@ -17,43 +17,43 @@
 
   <!-- 頂端導覽列 -->
   <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#09090b]/85 backdrop-blur-xl">
-    <div class="mx-auto max-w-4xl px-4 pt-3.5 pb-3">
+    <div class="mx-auto max-w-4xl px-3.5 pt-3 pb-2.5">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600">
-            <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600">
+            <svg class="h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           </div>
           <div class="min-w-0">
-            <h1 class="truncate text-base font-bold text-white">ACG &amp; J-POP 倒數</h1>
-            <p id="syncBadge" class="truncate text-[11px] text-zinc-400">載入中...</p>
+            <h1 class="truncate text-sm font-bold text-white sm:text-base">ACG &amp; J-POP 倒數</h1>
+            <p id="syncBadge" class="truncate text-[10px] text-zinc-400">載入中...</p>
           </div>
         </div>
-        <div class="flex shrink-0 items-center gap-1.5">
-          <button id="gBtn" class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08]">
-            <img id="gAvatar" class="hidden h-4 w-4 rounded-full" alt="" />
+        <div class="flex shrink-0 items-center gap-1">
+          <button id="gBtn" class="flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.05] px-2 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-white/[0.1]">
+            <img id="gAvatar" class="hidden h-3.5 w-3.5 rounded-full" alt="" />
             <span id="gBtnTxt">Google 同步</span>
           </button>
-          <button id="feedBtn" class="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08]">RSS</button>
-          <button id="addBtn" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500">＋ 新增</button>
+          <button id="feedBtn" class="rounded-xl border border-white/10 bg-white/[0.05] px-2 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-white/[0.1]">RSS</button>
+          <button id="addBtn" class="rounded-xl bg-indigo-600 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-indigo-500">＋新增</button>
         </div>
       </div>
 
-      <nav class="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
-        <button data-cat="all" class="cat-btn shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-zinc-950">全部 <span class="cnt ml-0.5 opacity-60">0</span></button>
-        <button data-cat="anime" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400">動漫展會 <span class="cnt ml-0.5 opacity-60">0</span></button>
-        <button data-cat="cosplay" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400">Cosplay <span class="cnt ml-0.5 opacity-60">0</span></button>
-        <button data-cat="jpop" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400">J-POP 公演 <span class="cnt ml-0.5 opacity-60">0</span></button>
+      <nav class="no-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto">
+        <button data-cat="all" class="cat-btn shrink-0 rounded-full bg-white px-3 py-1 text-xs font-semibold text-zinc-950">全部 <span class="cnt ml-0.5 opacity-60">0</span></button>
+        <button data-cat="anime" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-zinc-400">動漫展會 <span class="cnt ml-0.5 opacity-60">0</span></button>
+        <button data-cat="cosplay" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-zinc-400">Cosplay <span class="cnt ml-0.5 opacity-60">0</span></button>
+        <button data-cat="jpop" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-zinc-400">J-POP 公演 <span class="cnt ml-0.5 opacity-60">0</span></button>
       </nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-4xl px-4 py-5">
+  <main class="mx-auto max-w-4xl px-3.5 py-4">
     <!-- 焦點倒數橫幅 -->
-    <section id="spot" class="mb-6 hidden rounded-3xl border border-indigo-500/25 bg-gradient-to-br from-indigo-950/60 via-zinc-900 to-zinc-900 p-5">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <section id="spot" class="mb-5 hidden rounded-3xl border border-indigo-500/25 bg-gradient-to-br from-indigo-950/60 via-zinc-900 to-zinc-900 p-4.5 p-5">
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
           <span id="spotBadge" class="inline-block rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-medium text-indigo-300"></span>
-          <h2 id="spotTitle" class="mt-1.5 text-lg font-bold text-white"></h2>
+          <h2 id="spotTitle" class="mt-1.5 text-base font-bold leading-snug text-white sm:text-lg"></h2>
           <p id="spotMeta" class="mt-1 text-xs text-zinc-300"></p>
         </div>
         <div id="spotTimer" class="tabular shrink-0 font-mono text-2xl font-extrabold text-indigo-300 sm:text-3xl"></div>
@@ -61,7 +61,7 @@
     </section>
 
     <!-- 單鍵時區切換列 -->
-    <div class="mb-4 flex items-center justify-between gap-2">
+    <div class="mb-3.5 flex items-center justify-between gap-2">
       <span id="summary" class="text-xs font-medium text-zinc-400"></span>
       <div class="inline-flex rounded-xl border border-white/[0.08] bg-zinc-900 p-0.5 text-[11px]">
         <button data-tz="event" class="tz-btn rounded-lg bg-zinc-700/80 px-2.5 py-1 font-semibold text-white">當地時間</button>
@@ -122,7 +122,7 @@
         <h3 class="text-sm font-bold text-white">📡 訂閱源與公開試算表</h3>
         <button onclick="toggle('feedModal',0)" class="text-zinc-400 hover:text-white">✕</button>
       </div>
-      <p class="text-zinc-400">RSS 網址（已內建主題過濾器，自動排除無關新聞）：</p>
+      <p class="text-zinc-400">RSS 網址（自動排除已過期與非 ACG/J-POP 新聞）：</p>
       <textarea id="rssIn" rows="4" class="mt-1.5 w-full rounded-xl border border-white/10 bg-zinc-950 p-2.5 text-white"></textarea>
       <p class="mt-2.5 text-zinc-400">Google 試算表 CSV 網址（選填）：</p>
       <input id="csvIn" type="url" placeholder="https://docs.google.com/.../export?format=csv" class="mt-1 w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-white" />
@@ -133,7 +133,7 @@
     </div>
   </div>
 
-  <!-- 新增活動彈窗 -->
+   <!-- 新增活動彈窗 -->
   <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
     <form id="addForm" class="w-full max-w-md space-y-3 rounded-3xl border border-white/10 bg-zinc-900 p-5 text-sm">
       <div class="flex items-center justify-between font-bold text-white">
@@ -187,22 +187,33 @@
 
     const DEF_RSS = "https://gnn.gamer.com.tw/rss.xml\nhttps://natalie.mu/music/feed/news\nhttps://natalie.mu/comic/feed/news";
     const ALLOW = /(動漫|動畫|漫畫|輕小說|同人|聲優|VTuber|漫博|動漫節|開拓動漫|CWT|FF\d+|Comic Market|C\d{3}|AnimeJapan|快閃店|原畫展|Cosplay|Coser|外拍|acosta|J-POP|JPOP|日團|日本歌手|アニソン|ライブ|ツアー|公演|武道館|ドーム|アリーナ|Zepp|演唱會|見面會|巡迴)/i;
-    const BLOCK = /(手遊|改版|維護|虛寶|序號|抽卡|轉蛋|電競|聯賽|政治|選舉|地震|颱風|車展|旅展|美食展|週年慶|財報|股價|徵才|票房|上映)/i;
-    const isRelevant = t => ALLOW.test(t) && !BLOCK.test(t);
+    const BLOCK = /(手遊|改版|維護|虛寶|序號|抽卡|轉蛋|電競|聯賽|政治|選舉|地震|颱風|車展|旅展|美食展|週年慶|財報|股價|徵才|票房|上映|韓團|韓星|KPOP|K-POP|SEVENTEEN|BTS|BLACKPINK|TWICE|Stray Kids|aespa|IVE|NewJeans|LE SSERAFIM|EXO|NCT|TXT|ENHYPEN|ATEEZ|ITZY|G-IDLE|BABYMONSTER|RIIZE|ZEROBASEONE|SUPER JUNIOR|SHINee|IU|太妍|GD|G-DRAGON|BIGBANG)/i;
 
-    // 單一狀態物件 + 離線儲存
-    let S = Object.assign({ custom: [], hidden: [], cache: [], rss: DEF_RSS, csv: "", cid: "", user: null }, JSON.parse(localStorage.getItem("otaku_v3") || "{}"));
-    const saveS = () => localStorage.setItem("otaku_v3", JSON.stringify(S));
+    const isRelevant = t => ALLOW.test(t) && !BLOCK.test(t);
+    const cleanTitle = t => t
+      .replace(/\s*(?:[-–—｜|]\s*(?:Yahoo!ニュース|Yahoo奇摩.*|ETtoday.*|自由時報.*|聯合.*|TVBS.*|三立.*|中時.*|商周.*|活動旅遊全攻略.*|巴哈姆特.*|GNN.*|音楽ナタリー|コミックナタリー|ORICON.*|PR TIMES.*))+$/gi, "")
+      .replace(/（[^）]*(?:TALENTBANK|ナタリー|ORICON|PR TIMES|公式)[^）]*）/gi, "")
+      .trim();
+
+    let S = Object.assign({ custom: [], hidden: [], cache: [], rss: DEF_RSS, csv: "", cid: "", user: null }, JSON.parse(localStorage.getItem("otaku_v4") || "{}"));
+    const saveS = () => localStorage.setItem("otaku_v4", JSON.stringify(S));
     let cat = "all", tz = "event", gToken = null;
 
     function allEvents() {
-      const hid = new Set(S.hidden), map = new Map(), seen = new Set();
-      [...BASE_EVENTS, ...S.cache, ...S.custom].forEach(ev => {
-        if (!ev?.targetIso || hid.has(ev.id)) return;
-        if (!ev.isCustom && !BASE_EVENTS.some(d => d.id === ev.id) && !isRelevant(`${ev.title} ${ev.note || ""}`)) return;
-        const key = `${ev.title.replace(/[\s【】「」()（）《》・\-]/g, "").slice(0, 12)}_${ev.targetIso.slice(0, 10)}`;
-        if (seen.has(key) && !map.has(ev.id)) return;
-        seen.add(key); map.set(ev.id, ev);
+      const now = Date.now(), hid = new Set(S.hidden), map = new Map(), seen = new Set();
+      [...BASE_EVENTS, ...S.cache, ...S.custom].forEach(raw => {
+        if (!raw?.targetIso || hid.has(raw.id)) return;
+        const isBase = BASE_EVENTS.some(d => d.id === raw.id);
+        if (!raw.isCustom && !isBase) {
+          if (!isRelevant(`${raw.title} ${raw.note || ""}`)) return;
+          if (new Date(raw.targetIso).getTime() < now) return; // 自動隱藏已過期 RSS 情報
+        }
+        const title = cleanTitle(raw.title);
+        const venue = (raw.venue || "").replace(/^[台灣日本]會場（詳見原文）$/, "");
+        const key = `${title.replace(/[\s【】「」()（）《》・\-]/g, "").slice(0, 12)}_${raw.targetIso.slice(0, 10)}`;
+        if (seen.has(key) && !map.has(raw.id)) return;
+        seen.add(key);
+        map.set(raw.id, { ...raw, title, venue });
       });
       return [...map.values()].sort((a, b) => new Date(a.targetIso) - new Date(b.targetIso));
     }
@@ -217,7 +228,7 @@
     function parseRss(items, url) {
       const now = new Date(), out = [];
       items.forEach(el => {
-        const title = (el.title || "").trim(), link = (el.link || "").trim();
+        const title = cleanTitle(el.title || ""), link = (el.link || "").trim();
         const desc = (el.description || el.content || "").replace(/<[^>]+>/g, " ").trim(), txt = `${title} ${desc}`;
         if (!isRelevant(txt)) return;
         const m1 = txt.match(/(202\d)\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/), m2 = txt.match(/(\d{1,2})\s*[月/]\s*(\d{1,2})\s*日?/);
@@ -229,17 +240,17 @@
         const mt = txt.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         const isJp = url.includes("natalie.mu") || (/[\u3040-\u30ff]/.test(title) && !/台灣|台北|高雄/.test(txt));
         const targetIso = `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}T${mt ? mt[1].padStart(2,"0")+":"+mt[2] : (category==="jpop"?"18:00":"10:30")}:00${isJp?"+09:00":"+08:00"}`;
-        if (new Date(targetIso) < now - 864e5) return;
-        const mv = txt.match(/([^\s、。，「」【】()（）]+?(?:大巨蛋|小巨蛋|Zepp|武道館|ドーム|アリーナ|ホール|展示場|體育館|爭艷館|世貿|駁二|文創園區|會館))/i);
-        out.push({ id: `rss-${title.slice(0,10)}-${mo}${d}`, title, category, stageLabel: "RSS 情報", targetIso, localTimezone: isJp ? "Asia/Tokyo" : "Asia/Taipei", venue: mv ? mv[1] : (isJp ? "日本會場（詳見原文）" : "台灣會場（詳見原文）"), city: isJp ? "日本" : "台灣", sourceUrl: link });
+        if (new Date(targetIso) < now) return;
+        const mv = txt.match(/([^\s、。，「」【】()（）『』]+?(?:大巨蛋|小巨蛋|巨蛋|Zepp|武道館|ドーム|アリーナ|ホール|競技場|展示場|展覽館|體育館|爭艷館|世貿|駁二|文創園區|Legacy|TICC|流行音樂中心|高流|北流|會館|太陽城|サンシャインシティ|幕張メッセ|ビッグサイト))/i);
+        out.push({ id: `rss-${title.slice(0,10)}-${mo}${d}`, title, category, stageLabel: "RSS 情報", targetIso, localTimezone: isJp ? "Asia/Tokyo" : "Asia/Taipei", venue: mv ? mv[1] : "", city: isJp ? "日本" : "台灣", sourceUrl: link });
       });
       return out;
     }
 
     async function syncAll() {
       render();
-      if (!navigator.onLine) { $("syncBadge").textContent = `離線模式・已載入本機快取（${allEvents().length} 筆）`; return; }
-      $("syncBadge").textContent = "正在同步雲端與 RSS 情報...";
+      if (!navigator.onLine) { $("syncBadge").textContent = `離線・已快取 ${allEvents().length} 場`; return; }
+      $("syncBadge").textContent = "同步情報中...";
       let remote = [], rss = [], csv = [];
       try { const r = await fetch(`./events.json?t=${Date.now()}`, { cache: "no-store" }); if (r.ok) remote = await r.json(); } catch {}
       for (const u of (S.rss || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
@@ -256,11 +267,10 @@
       }
       S.cache = [...remote, ...rss, ...csv];
       saveS();
-      $("syncBadge").textContent = `已同步 ${allEvents().length} 筆精選場次・支援離線瀏覽`;
+      $("syncBadge").textContent = `${allEvents().length} 場・離線就緒`;
       render();
     }
 
-    // Google 帳號登入與 Google Drive appDataFolder 同步
     function updateGProfile() {
       const u = S.user;
       $("gAvatar").classList.toggle("hidden", !u?.picture);
@@ -319,7 +329,7 @@
       const ev = allEvents().find(x => x.id === id); if (!ev) return;
       const s = new Date(ev.targetIso), u = d => d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",`UID:${ev.id}`,`DTSTAMP:${u(new Date())}`,`DTSTART:${u(s)}`,`DTEND:${u(new Date(+s+72e5))}`,`SUMMARY:${ev.title}`,`LOCATION:${ev.venue}`,"END:VEVENT","END:VCALENDAR"].join("\r\n")], { type: "text/calendar" }));
+      a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",`UID:${ev.id}`,`DTSTAMP:${u(new Date())}`,`DTSTART:${u(s)}`,`DTEND:${u(new Date(+s+72e5))}`,`SUMMARY:${ev.title}`,`LOCATION:${ev.venue || ev.city}`,"END:VEVENT","END:VCALENDAR"].join("\r\n")], { type: "text/calendar" }));
       a.download = `${ev.id}.ics`; a.click();
     }
 
@@ -329,7 +339,9 @@
       $("summary").textContent = `${META[cat].label}・共 ${list.length} 場`;
       $("grid").innerHTML = list.map(ev => {
         const m = META[ev.category] || META.anime, url = ev.sourceUrl || `https://www.google.com/search?q=${encodeURIComponent(ev.title)}`;
-        return `<article class="flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-zinc-900/75 p-5" data-iso="${ev.targetIso}">
+        const place = ev.venue ? `${ev.venue}（${ev.city}）` : `${ev.city}（詳見官方情報）`;
+        const mapQ = encodeURIComponent(ev.venue ? `${ev.venue} ${ev.city}` : `${ev.title} ${ev.city}`);
+        return `<article class="flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-zinc-900/75 p-4.5 p-5" data-iso="${ev.targetIso}">
           <div>
             <div class="mb-2.5 flex items-center justify-between gap-2">
               <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${m.cls}">${m.label}</span>
@@ -340,13 +352,13 @@
             </div>
             <h2 class="text-base font-bold leading-snug text-white">${ev.title}</h2>
             <p class="mt-2.5 text-xs text-zinc-300"><span class="mr-1.5 text-zinc-500">時間</span>${fmtTime(ev.targetIso, ev)}</p>
-            <p class="mt-1 text-xs text-zinc-300"><span class="mr-1.5 text-zinc-500">地點</span>${ev.venue}（${ev.city}）</p>
+            <p class="mt-1 text-xs text-zinc-300"><span class="mr-1.5 text-zinc-500">地點</span>${place}</p>
           </div>
           <div class="mt-4">
             <div class="cd"></div>
             <div class="mt-3.5 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs">
               <div class="flex gap-3.5">
-                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue)}" target="_blank" class="font-medium text-indigo-400">地圖導航</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=${mapQ}" target="_blank" class="font-medium text-indigo-400">地圖導航</a>
                 <a href="${url}" target="_blank" class="font-medium text-zinc-400 hover:text-white">官方情報</a>
               </div>
               <button onclick="ics('${ev.id}')" class="rounded-lg bg-white/[0.06] px-2.5 py-1 text-zinc-200">＋ 行事曆</button>
@@ -364,7 +376,7 @@
         const d = new Date(next.targetIso) - now;
         $("spotBadge").textContent = `距離下一場【${META[cat].label}】還有`;
         $("spotTitle").textContent = next.title;
-        $("spotMeta").textContent = `${next.venue} ・ ${fmtTime(next.targetIso, next)}`;
+        $("spotMeta").textContent = `${next.venue || next.city} ・ ${fmtTime(next.targetIso, next)}`;
         $("spotTimer").textContent = `${Math.floor(d/864e5)}天 ${String(Math.floor(d%864e5/36e5)).padStart(2,"0")}時 ${String(Math.floor(d%36e5/6e4)).padStart(2,"0")}分 ${String(Math.floor(d%6e4/1e3)).padStart(2,"0")}秒`;
       }
       document.querySelectorAll("article[data-iso]").forEach(el => {
@@ -377,8 +389,8 @@
 
     document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => {
       cat = b.dataset.cat;
-      document.querySelectorAll(".cat-btn").forEach(x => x.className = "cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400");
-      b.className = "cat-btn shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-zinc-950";
+      document.querySelectorAll(".cat-btn").forEach(x => x.className = "cat-btn shrink-0 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-zinc-400");
+      b.className = "cat-btn shrink-0 rounded-full bg-white px-3 py-1 text-xs font-semibold text-zinc-950";
       render();
     });
 
@@ -411,7 +423,7 @@
     };
 
     window.addEventListener("online", syncAll);
-    window.addEventListener("offline", () => { $("syncBadge").textContent = `離線模式・已載入本機快取（${allEvents().length} 筆）`; });
+    window.addEventListener("offline", () => { $("syncBadge").textContent = `離線・已快取 ${allEvents().length} 場`; });
 
     updateGProfile(); syncAll(); setInterval(tick, 1000);
   </script>
