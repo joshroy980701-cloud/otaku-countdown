@@ -6,124 +6,126 @@
   <title>ACG & J-POP 倒數站</title>
   <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon-512.png" type="image/png" />
   <link rel="apple-touch-icon" href="icon-512.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .tabular { font-variant-numeric: tabular-nums; }
-  </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>.no-scrollbar::-webkit-scrollbar{display:none}.tabular{font-variant-numeric:tabular-nums}</style>
 </head>
-<body class="min-h-screen bg-[#09090b] text-zinc-100 antialiased selection:bg-indigo-500/30">
+<body class="min-h-screen bg-[#09090b] text-zinc-100 antialiased">
 
-  <!-- 頂端極簡導覽列 -->
+  <!-- 頂端導覽列 -->
   <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#09090b]/85 backdrop-blur-xl">
     <div class="mx-auto max-w-4xl px-4 pt-3.5 pb-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/20">
-            <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-            </svg>
+          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600">
+            <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           </div>
           <div class="min-w-0">
-            <h1 class="truncate text-base font-bold tracking-tight text-white">ACG &amp; J-POP 倒數</h1>
-            <p id="syncBadge" class="truncate text-[11px] text-zinc-400">正在載入資料...</p>
+            <h1 class="truncate text-base font-bold text-white">ACG &amp; J-POP 倒數</h1>
+            <p id="syncBadge" class="truncate text-[11px] text-zinc-400">載入中...</p>
           </div>
         </div>
-
         <div class="flex shrink-0 items-center gap-1.5">
-          <button id="syncBtn" class="flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] transition">
-            <span id="accountDot" class="h-1.5 w-1.5 rounded-full bg-zinc-500"></span>帳號同步
+          <button id="gBtn" class="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08]">
+            <img id="gAvatar" class="hidden h-4 w-4 rounded-full" alt="" />
+            <span id="gBtnTxt">Google 同步</span>
           </button>
-          <button id="feedBtn" class="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] transition">
-            RSS
-          </button>
-          <button id="addBtn" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-indigo-500/25 hover:bg-indigo-500 transition">
-            ＋ 新增
-          </button>
+          <button id="feedBtn" class="rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08]">RSS</button>
+          <button id="addBtn" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-500">＋ 新增</button>
         </div>
       </div>
 
-      <!-- 頂端分類標籤列 -->
       <nav class="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto">
-        <button data-cat="all" class="cat-btn shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-zinc-950 transition">全部 <span class="cnt ml-0.5 opacity-60">0</span></button>
-        <button data-cat="anime" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition">動漫展會 <span class="cnt ml-0.5 opacity-60">0</span></button>
-        <button data-cat="cosplay" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition">Cosplay <span class="cnt ml-0.5 opacity-60">0</span></button>
-        <button data-cat="jpop" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition">J-POP 公演 <span class="cnt ml-0.5 opacity-60">0</span></button>
+        <button data-cat="all" class="cat-btn shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-zinc-950">全部 <span class="cnt ml-0.5 opacity-60">0</span></button>
+        <button data-cat="anime" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400">動漫展會 <span class="cnt ml-0.5 opacity-60">0</span></button>
+        <button data-cat="cosplay" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400">Cosplay <span class="cnt ml-0.5 opacity-60">0</span></button>
+        <button data-cat="jpop" class="cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400">J-POP 公演 <span class="cnt ml-0.5 opacity-60">0</span></button>
       </nav>
     </div>
   </header>
 
   <main class="mx-auto max-w-4xl px-4 py-5">
-    <!-- 焦點倒數主視覺卡片 -->
-    <section id="spot" class="relative mb-6 hidden overflow-hidden rounded-3xl border border-indigo-500/25 bg-gradient-to-br from-indigo-950/60 via-zinc-900/90 to-zinc-900 p-5 shadow-xl">
+    <!-- 焦點倒數橫幅 -->
+    <section id="spot" class="mb-6 hidden rounded-3xl border border-indigo-500/25 bg-gradient-to-br from-indigo-950/60 via-zinc-900 to-zinc-900 p-5">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
-          <span id="spotBadge" class="inline-flex items-center rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-medium text-indigo-300"></span>
-          <h2 id="spotTitle" class="mt-1.5 text-lg font-bold tracking-tight text-white"></h2>
+          <span id="spotBadge" class="inline-block rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-medium text-indigo-300"></span>
+          <h2 id="spotTitle" class="mt-1.5 text-lg font-bold text-white"></h2>
           <p id="spotMeta" class="mt-1 text-xs text-zinc-300"></p>
         </div>
-        <div id="spotTimer" class="tabular shrink-0 font-mono text-2xl font-extrabold tracking-tight text-indigo-300 sm:text-3xl"></div>
+        <div id="spotTimer" class="tabular shrink-0 font-mono text-2xl font-extrabold text-indigo-300 sm:text-3xl"></div>
       </div>
     </section>
 
     <!-- 單鍵時區切換列 -->
     <div class="mb-4 flex items-center justify-between gap-2">
-      <span id="filterSummary" class="text-xs font-medium text-zinc-400"></span>
-      <div class="inline-flex rounded-xl border border-white/[0.08] bg-zinc-900/90 p-0.5 text-[11px]">
-        <button data-tz="event" class="tz-btn rounded-lg bg-zinc-700/80 px-2.5 py-1 font-semibold text-white transition">當地時間</button>
-        <button data-tz="Asia/Taipei" class="tz-btn rounded-lg px-2.5 py-1 font-medium text-zinc-400 hover:text-zinc-200 transition">台灣 +8</button>
-        <button data-tz="Asia/Tokyo" class="tz-btn rounded-lg px-2.5 py-1 font-medium text-zinc-400 hover:text-zinc-200 transition">日本 +9</button>
+      <span id="summary" class="text-xs font-medium text-zinc-400"></span>
+      <div class="inline-flex rounded-xl border border-white/[0.08] bg-zinc-900 p-0.5 text-[11px]">
+        <button data-tz="event" class="tz-btn rounded-lg bg-zinc-700/80 px-2.5 py-1 font-semibold text-white">當地時間</button>
+        <button data-tz="Asia/Taipei" class="tz-btn rounded-lg px-2.5 py-1 font-medium text-zinc-400">台灣 +8</button>
+        <button data-tz="Asia/Tokyo" class="tz-btn rounded-lg px-2.5 py-1 font-medium text-zinc-400">日本 +9</button>
       </div>
     </div>
 
-    <!-- 活動卡片網格 -->
     <div id="grid" class="grid gap-3.5 md:grid-cols-2"></div>
   </main>
 
-  <!-- 帳號雲端同步彈窗 -->
-  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-3xl border border-white/10 bg-zinc-900 p-5 text-xs shadow-2xl">
+  <!-- Google 帳號同步彈窗 -->
+  <div id="gModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-white/10 bg-zinc-900 p-5 text-xs">
       <div class="mb-3 flex items-center justify-between">
-        <h3 class="text-sm font-bold text-white">☁️ 帳號跨裝置同步（GitHub Gist）</h3>
-        <button onclick="toggle('syncModal',0)" class="rounded-lg p-1 text-zinc-400 hover:text-white">✕</button>
+        <h3 class="text-sm font-bold text-white">Google 帳號雲端同步</h3>
+        <button onclick="toggle('gModal',0)" class="text-zinc-400 hover:text-white">✕</button>
       </div>
-      <p class="leading-relaxed text-zinc-400">
-        輸入具備 <code class="text-indigo-300">gist</code> 權限的 GitHub Token，即可將自訂場次、RSS 來源與隱藏清單自動備份至您的私人雲端，換手機也能一鍵還原。
-      </p>
-      <input id="ghTokenIn" type="password" placeholder="貼上 ghp_... 或 github_pat_..." class="mt-2.5 w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-white focus:border-indigo-500 focus:outline-none" />
-      <div class="mt-3 grid grid-cols-2 gap-2">
-        <button id="pushCloudBtn" class="rounded-xl bg-indigo-600 py-2 font-semibold text-white hover:bg-indigo-500">上傳至帳號</button>
-        <button id="pullCloudBtn" class="rounded-xl border border-white/10 bg-white/[0.05] py-2 font-semibold text-zinc-200 hover:bg-white/[0.1]">從帳號還原</button>
-      </div>
-      <p id="cloudMsg" class="mt-2 hidden text-[11px] text-emerald-400"></p>
 
-      <div class="mt-4 border-t border-white/[0.08] pt-3">
-        <div class="flex items-center justify-between">
-          <span class="text-zinc-400">免登入快速備份碼：</span>
-          <div class="flex gap-1.5">
-            <button id="copyCodeBtn" class="rounded-lg bg-zinc-800 px-2.5 py-1 text-zinc-200">複製同步碼</button>
-            <button id="importCodeBtn" class="rounded-lg bg-zinc-800 px-2.5 py-1 text-zinc-200">貼上還原</button>
+      <div id="gProfile" class="mb-3 hidden items-center justify-between rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img id="mAvatar" class="h-8 w-8 rounded-full" alt="" />
+          <div class="min-w-0">
+            <p id="mName" class="truncate font-semibold text-white"></p>
+            <p id="mEmail" class="truncate text-[11px] text-emerald-300"></p>
           </div>
+        </div>
+        <button id="gLogout" class="shrink-0 rounded-lg bg-zinc-800 px-2.5 py-1 text-zinc-300">登出</button>
+      </div>
+
+      <label class="text-zinc-400">Google OAuth 用戶端 ID（Client ID）：</label>
+      <input id="gCidIn" type="text" placeholder="xxxx.apps.googleusercontent.com" class="mt-1.5 w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-white" />
+
+      <button id="gLoginBtn" class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2.5 font-bold text-zinc-950 hover:bg-zinc-200">
+        使用 Google 帳號登入並授權
+      </button>
+
+      <div id="gActions" class="mt-2.5 hidden grid-cols-2 gap-2">
+        <button id="gPush" class="rounded-xl bg-indigo-600 py-2 font-semibold text-white">上傳備份至雲端</button>
+        <button id="gPull" class="rounded-xl border border-white/10 bg-white/[0.05] py-2 font-semibold text-zinc-200">從雲端還原資料</button>
+      </div>
+      <p id="gMsg" class="mt-2 hidden text-[11px]"></p>
+
+      <div class="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3">
+        <span class="text-zinc-400">免登入快速移轉碼：</span>
+        <div class="flex gap-1.5">
+          <button id="copyCode" class="rounded-lg bg-zinc-800 px-2.5 py-1 text-zinc-200">複製備份碼</button>
+          <button id="impCode" class="rounded-lg bg-zinc-800 px-2.5 py-1 text-zinc-200">貼上還原</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- RSS 訂閱源管理彈窗 -->
+  <!-- RSS 管理彈窗 -->
   <div id="feedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-3xl border border-white/10 bg-zinc-900 p-5 text-xs shadow-2xl">
+    <div class="w-full max-w-md rounded-3xl border border-white/10 bg-zinc-900 p-5 text-xs">
       <div class="mb-2 flex items-center justify-between">
         <h3 class="text-sm font-bold text-white">📡 訂閱源與公開試算表</h3>
-        <button onclick="toggle('feedModal',0)" class="rounded-lg p-1 text-zinc-400 hover:text-white">✕</button>
+        <button onclick="toggle('feedModal',0)" class="text-zinc-400 hover:text-white">✕</button>
       </div>
-      <p class="text-zinc-400">RSS 網址（已內建嚴格過濾器，自動排除無關新聞）：</p>
-      <textarea id="rssIn" rows="4" class="mt-1.5 w-full rounded-xl border border-white/10 bg-zinc-950 p-2.5 text-white focus:border-indigo-500 focus:outline-none"></textarea>
-      <p class="mt-2.5 text-zinc-400">公開 Google 試算表 CSV 網址（選填）：</p>
-      <input id="csvIn" type="url" placeholder="https://docs.google.com/.../export?format=csv" class="mt-1 w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-white focus:border-indigo-500 focus:outline-none" />
+      <p class="text-zinc-400">RSS 網址（已內建主題過濾器，自動排除無關新聞）：</p>
+      <textarea id="rssIn" rows="4" class="mt-1.5 w-full rounded-xl border border-white/10 bg-zinc-950 p-2.5 text-white"></textarea>
+      <p class="mt-2.5 text-zinc-400">Google 試算表 CSV 網址（選填）：</p>
+      <input id="csvIn" type="url" placeholder="https://docs.google.com/.../export?format=csv" class="mt-1 w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-white" />
       <div class="mt-4 flex justify-between">
         <button id="resetFeed" class="rounded-xl bg-zinc-800 px-3 py-2 text-zinc-300">恢復預設</button>
         <button id="saveFeed" class="rounded-xl bg-indigo-600 px-4 py-2 font-semibold text-white">儲存並同步</button>
@@ -133,10 +135,10 @@
 
   <!-- 新增活動彈窗 -->
   <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <form id="addForm" class="w-full max-w-md space-y-3 rounded-3xl border border-white/10 bg-zinc-900 p-5 text-sm shadow-2xl">
+    <form id="addForm" class="w-full max-w-md space-y-3 rounded-3xl border border-white/10 bg-zinc-900 p-5 text-sm">
       <div class="flex items-center justify-between font-bold text-white">
         <span>新增倒數場次</span>
-        <button type="button" onclick="toggle('addModal',0)" class="text-zinc-400 hover:text-white">✕</button>
+        <button type="button" onclick="toggle('addModal',0)" class="text-zinc-400">✕</button>
       </div>
       <input id="fTitle" required placeholder="活動名稱 *" class="w-full rounded-xl border border-white/10 bg-zinc-950 px-3 py-2 text-white" />
       <div class="grid grid-cols-2 gap-2">
@@ -166,7 +168,7 @@
   <script>
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
     const $ = id => document.getElementById(id);
-    const toggle = (id, show) => { $(id).classList.toggle('hidden', !show); $(id).classList.toggle('flex', !!show); };
+    const toggle = (id, s) => { $(id).classList.toggle('hidden', !s); $(id).classList.toggle('flex', !!s); };
 
     const META = {
       all: { label: "全部場次" },
@@ -175,7 +177,7 @@
       jpop: { label: "J-POP 公演", cls: "bg-amber-500/10 text-amber-300 border-amber-500/25" }
     };
 
-    const DEFAULT_EVENTS = [
+    const BASE_EVENTS = [
       { id: "cwt-74", title: "CWT-74《台北場》台灣同人誌販售會", category: "cosplay", stageLabel: "首日開場", targetIso: "2026-12-12T10:30:00+08:00", localTimezone: "Asia/Taipei", venue: "國立臺灣大學綜合體育館", city: "台北", sourceUrl: "https://www.comicworld.com.tw/" },
       { id: "acosta-12", title: "acosta! @ 池袋太陽城 Cosplay 祭典", category: "cosplay", stageLabel: "一般入場", targetIso: "2026-12-19T10:00:00+09:00", localTimezone: "Asia/Tokyo", venue: "池袋陽光城展示廳 B・C・D", city: "東京", sourceUrl: "https://acosta.jp/" },
       { id: "yonezu-tw", title: "米津玄師 臺北大巨蛋演唱會", category: "jpop", stageLabel: "首日開演", targetIso: "2026-12-26T18:00:00+08:00", localTimezone: "Asia/Taipei", venue: "臺北大巨蛋 Taipei Dome", city: "台北", sourceUrl: "https://reissuerecords.net/" },
@@ -183,260 +185,171 @@
       { id: "yoasobi-tw", title: "YOASOBI ASIA TOUR 超惑星 IN TAIPEI", category: "jpop", stageLabel: "首日開演", targetIso: "2027-01-09T18:00:00+08:00", localTimezone: "Asia/Taipei", venue: "臺北大巨蛋 Taipei Dome", city: "台北", sourceUrl: "https://www.yoasobi-music.jp/" }
     ];
 
-    const DEFAULT_RSS = [
-      "https://gnn.gamer.com.tw/rss.xml",
-      "https://natalie.mu/music/feed/news",
-      "https://natalie.mu/comic/feed/news"
-    ].join("\n");
+    const DEF_RSS = "https://gnn.gamer.com.tw/rss.xml\nhttps://natalie.mu/music/feed/news\nhttps://natalie.mu/comic/feed/news";
+    const ALLOW = /(動漫|動畫|漫畫|輕小說|同人|聲優|VTuber|漫博|動漫節|開拓動漫|CWT|FF\d+|Comic Market|C\d{3}|AnimeJapan|快閃店|原畫展|Cosplay|Coser|外拍|acosta|J-POP|JPOP|日團|日本歌手|アニソン|ライブ|ツアー|公演|武道館|ドーム|アリーナ|Zepp|演唱會|見面會|巡迴)/i;
+    const BLOCK = /(手遊|改版|維護|虛寶|序號|抽卡|轉蛋|電競|聯賽|政治|選舉|地震|颱風|車展|旅展|美食展|週年慶|財報|股價|徵才|票房|上映)/i;
+    const isRelevant = t => ALLOW.test(t) && !BLOCK.test(t);
 
-    const K = { custom: "otaku_custom_v2", cache: "otaku_cache_v2", hidden: "otaku_hidden_v2", rss: "otaku_rss_v2", csv: "otaku_csv_v2", token: "otaku_gh_token", gist: "otaku_gist_id" };
-    let cachedRemote = [], rssList = [], csvList = [], cat = "all", tzMode = "event";
-
-    const getJson = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } };
-    const setJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-
-    // 主題白名單與黑名單過濾器（確保只保留動漫、Cosplay、J-POP 實體活動）
-    const ALLOW_RE = /(動漫|動畫|漫畫|輕小說|同人|聲優|VTuber|漫博|動漫節|開拓動漫|CWT|FF\d+|Comic Market|C\d{3}|AnimeJapan|快閃店|原畫展|Cosplay|Coser|外拍|acosta|J-POP|JPOP|日團|日本歌手|アニソン|ライブ|ツアー|公演|武道館|ドーム|アリーナ|Zepp|演唱會|見面會|巡迴)/i;
-    const BLOCK_RE = /(手遊|改版|維護|虛寶|序號|抽卡|轉蛋|電競|聯賽|政治|選舉|地震|颱風|車展|旅展|美食展|週年慶|財報|股價|徵才|票房|上映)/i;
-
-    function isRelevantEvent(text) {
-      return ALLOW_RE.test(text) && !BLOCK_RE.test(text);
-    }
+    // 單一狀態物件 + 離線儲存
+    let S = Object.assign({ custom: [], hidden: [], cache: [], rss: DEF_RSS, csv: "", cid: "", user: null }, JSON.parse(localStorage.getItem("otaku_v3") || "{}"));
+    const saveS = () => localStorage.setItem("otaku_v3", JSON.stringify(S));
+    let cat = "all", tz = "event", gToken = null;
 
     function allEvents() {
-      const hidden = new Set(getJson(K.hidden, []));
-      const map = new Map();
-      const seenKeys = new Set();
-
-      [...DEFAULT_EVENTS, ...cachedRemote, ...rssList, ...csvList, ...getJson(K.custom, [])].forEach(ev => {
-        if (!ev || !ev.targetIso || hidden.has(ev.id)) return;
-        if (!ev.isCustom && !DEFAULT_EVENTS.some(d => d.id === ev.id) && !isRelevantEvent(`${ev.title} ${ev.note || ""}`)) return;
-        // 依「正規化標題前12字 + 日期」去重，避免多則新聞重複洗版
-        const dedupKey = `${ev.title.replace(/[\s【】「」()（）《》・\-]/g, "").slice(0, 12)}_${ev.targetIso.slice(0, 10)}`;
-        if (seenKeys.has(dedupKey) && !map.has(ev.id)) return;
-        seenKeys.add(dedupKey);
-        map.set(ev.id, ev);
+      const hid = new Set(S.hidden), map = new Map(), seen = new Set();
+      [...BASE_EVENTS, ...S.cache, ...S.custom].forEach(ev => {
+        if (!ev?.targetIso || hid.has(ev.id)) return;
+        if (!ev.isCustom && !BASE_EVENTS.some(d => d.id === ev.id) && !isRelevant(`${ev.title} ${ev.note || ""}`)) return;
+        const key = `${ev.title.replace(/[\s【】「」()（）《》・\-]/g, "").slice(0, 12)}_${ev.targetIso.slice(0, 10)}`;
+        if (seen.has(key) && !map.has(ev.id)) return;
+        seen.add(key); map.set(ev.id, ev);
       });
       return [...map.values()].sort((a, b) => new Date(a.targetIso) - new Date(b.targetIso));
     }
 
-    // 修復時區轉換：明確計算目標時區並附加清楚標籤
-    function resolveTz(ev) {
-      if (tzMode !== "event") return tzMode;
-      if (ev.localTimezone) return ev.localTimezone;
-      return String(ev.targetIso).includes("+09:00") ? "Asia/Tokyo" : "Asia/Taipei";
+    function fmtTime(iso, ev) {
+      const targetTz = tz !== "event" ? tz : (ev.localTimezone || (String(iso).includes("+09:00") ? "Asia/Tokyo" : "Asia/Taipei"));
+      const p = new Intl.DateTimeFormat("zh-TW", { timeZone: targetTz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+        .formatToParts(new Date(iso)).reduce((a, x) => (a[x.type] = x.value, a), {});
+      return `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}（${targetTz === "Asia/Tokyo" ? "日本 +9" : "台灣 +8"}）`;
     }
 
-    function formatTime(iso, ev) {
-      const tz = resolveTz(ev);
-      const d = new Date(iso);
-      const parts = new Intl.DateTimeFormat("zh-TW", {
-        timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", hour12: false
-      }).formatToParts(d).reduce((acc, p) => (acc[p.type] = p.value, acc), {});
-      const tag = tz === "Asia/Tokyo" ? "日本時間 UTC+9" : "台灣時間 UTC+8";
-      return `${parts.year}/${parts.month}/${parts.day} ${parts.hour}:${parts.minute}（${tag}）`;
-    }
-
-    function parseRssItems(items, url) {
+    function parseRss(items, url) {
       const now = new Date(), out = [];
-      items.forEach((el, i) => {
-        const title = (el.title || "").trim();
-        const link = (el.link || "").trim();
-        const desc = (el.description || el.content || "").replace(/<[^>]+>/g, " ").trim();
-        const txt = `${title} ${desc}`;
-        if (!isRelevantEvent(txt)) return;
-
-        const m1 = txt.match(/(202\d)\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/);
-        const m2 = txt.match(/(\d{1,2})\s*[月/]\s*(\d{1,2})\s*日?/);
+      items.forEach(el => {
+        const title = (el.title || "").trim(), link = (el.link || "").trim();
+        const desc = (el.description || el.content || "").replace(/<[^>]+>/g, " ").trim(), txt = `${title} ${desc}`;
+        if (!isRelevant(txt)) return;
+        const m1 = txt.match(/(202\d)\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})/), m2 = txt.match(/(\d{1,2})\s*[月/]\s*(\d{1,2})\s*日?/);
         if (!m1 && !m2) return;
         const mo = +(m1 ? m1[2] : m2[1]), d = +(m1 ? m1[3] : m2[2]);
         if (mo < 1 || mo > 12 || d < 1 || d > 31) return;
         const y = m1 ? +m1[1] : now.getFullYear() + (mo < now.getMonth() + 1 ? 1 : 0);
-
         const category = /cos|外拍|acosta|コスプレ/i.test(txt) ? "cosplay" : (/ライブ|ツアー|公演|演唱會|見面會|巡迴|アニソン/i.test(txt) || url.includes("music") ? "jpop" : "anime");
         const mt = txt.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         const isJp = url.includes("natalie.mu") || (/[\u3040-\u30ff]/.test(title) && !/台灣|台北|高雄/.test(txt));
         const targetIso = `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}T${mt ? mt[1].padStart(2,"0")+":"+mt[2] : (category==="jpop"?"18:00":"10:30")}:00${isJp?"+09:00":"+08:00"}`;
         if (new Date(targetIso) < now - 864e5) return;
-
         const mv = txt.match(/([^\s、。，「」【】()（）]+?(?:大巨蛋|小巨蛋|Zepp|武道館|ドーム|アリーナ|ホール|展示場|體育館|爭艷館|世貿|駁二|文創園區|會館))/i);
-        out.push({
-          id: `rss-${title.slice(0,10)}-${mo}${d}`, title, category, stageLabel: "RSS 情報", targetIso,
-          localTimezone: isJp ? "Asia/Tokyo" : "Asia/Taipei",
-          venue: mv ? mv[1] : (isJp ? "日本會場（詳見原文）" : "台灣會場（詳見原文）"),
-          city: isJp ? "日本" : "台灣", sourceUrl: link, note: desc.slice(0, 50)
-        });
+        out.push({ id: `rss-${title.slice(0,10)}-${mo}${d}`, title, category, stageLabel: "RSS 情報", targetIso, localTimezone: isJp ? "Asia/Tokyo" : "Asia/Taipei", venue: mv ? mv[1] : (isJp ? "日本會場（詳見原文）" : "台灣會場（詳見原文）"), city: isJp ? "日本" : "台灣", sourceUrl: link });
       });
       return out;
     }
 
     async function syncAll() {
-      // 先載入離線快取確保無網路也能秒開
-      const savedCache = getJson(K.cache, null);
-      if (savedCache && savedCache.events) {
-        cachedRemote = savedCache.events;
-        render();
-      }
-
-      if (!navigator.onLine) {
-        $("syncBadge").textContent = `離線模式・已載入本機快取（${allEvents().length} 筆）`;
-        return;
-      }
-
+      render();
+      if (!navigator.onLine) { $("syncBadge").textContent = `離線模式・已載入本機快取（${allEvents().length} 筆）`; return; }
       $("syncBadge").textContent = "正在同步雲端與 RSS 情報...";
-      let fetchedBase = [];
-      try {
-        const r = await fetch(`./events.json?t=${Date.now()}`, { cache: "no-store" });
-        if (r.ok) fetchedBase = await r.json();
-      } catch {}
-
-      const savedRss = localStorage.getItem(K.rss);
-      const rssUrls = (savedRss !== null ? savedRss : DEFAULT_RSS).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      rssList = [];
-      for (const u of rssUrls) {
-        try {
-          const d = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(u)}`)).json();
-          if (d.status === "ok" && d.items) rssList.push(...parseRssItems(d.items, u));
-        } catch {}
+      let remote = [], rss = [], csv = [];
+      try { const r = await fetch(`./events.json?t=${Date.now()}`, { cache: "no-store" }); if (r.ok) remote = await r.json(); } catch {}
+      for (const u of (S.rss || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+        try { const d = await (await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(u)}`)).json(); if (d.status === "ok" && d.items) rss.push(...parseRss(d.items, u)); } catch {}
       }
-
-      csvList = [];
-      const csvU = localStorage.getItem(K.csv);
-      if (csvU) {
+      if (S.csv) {
         try {
-          const txt = await (await fetch(csvU)).text();
-          csvList = txt.trim().split(/\r?\n/).slice(1).map((l, i) => {
-            const c = l.split(",").map(s => s.replace(/^"|"$/g, "").trim());
-            return c[3] ? { id: `csv-${i}`, title: c[0], category: META[c[1]] ? c[1] : "anime", stageLabel: c[2] || "公開場次", targetIso: c[3], localTimezone: c[3].includes("+09:00") ? "Asia/Tokyo" : "Asia/Taipei", venue: c[4] || "", city: c[5] || "", sourceUrl: c[6] || "", note: c[7] || "" } : null;
+          const txt = await (await fetch(S.csv)).text();
+          csv = txt.trim().split(/\r?\n/).slice(1).map((l, i) => {
+            const c = l.split(",").map(x => x.replace(/^"|"$/g, "").trim());
+            return c[3] ? { id: `csv-${i}`, title: c[0], category: META[c[1]] ? c[1] : "anime", stageLabel: c[2] || "公開場次", targetIso: c[3], localTimezone: c[3].includes("+09:00") ? "Asia/Tokyo" : "Asia/Taipei", venue: c[4] || "", city: c[5] || "", sourceUrl: c[6] || "" } : null;
           }).filter(Boolean);
         } catch {}
       }
-
-      if (fetchedBase.length) cachedRemote = fetchedBase;
-      // 寫入離線儲存快取
-      setJson(K.cache, { updatedAt: Date.now(), events: [...cachedRemote, ...rssList, ...csvList] });
+      S.cache = [...remote, ...rss, ...csv];
+      saveS();
       $("syncBadge").textContent = `已同步 ${allEvents().length} 筆精選場次・支援離線瀏覽`;
       render();
     }
 
-    // GitHub Gist 帳號雲端同步
-    function updateAccountDot() {
-      const hasToken = !!localStorage.getItem(K.token);
-      $("accountDot").className = `h-1.5 w-1.5 rounded-full ${hasToken ? "bg-emerald-400" : "bg-zinc-500"}`;
+    // Google 帳號登入與 Google Drive appDataFolder 同步
+    function updateGProfile() {
+      const u = S.user;
+      $("gAvatar").classList.toggle("hidden", !u?.picture);
+      if (u?.picture) $("gAvatar").src = $("mAvatar").src = u.picture;
+      $("gBtnTxt").textContent = u ? (u.name || u.email.split("@")[0]) : "Google 同步";
+      $("mName").textContent = u?.name || ""; $("mEmail").textContent = u?.email || "";
+      $("gProfile").classList.toggle("hidden", !u); $("gProfile").classList.toggle("flex", !!u);
+      $("gActions").classList.toggle("hidden", !gToken); $("gActions").classList.toggle("grid", !!gToken);
     }
 
-    async function cloudSync(mode) {
-      const token = $("ghTokenIn").value.trim();
-      const msg = $("cloudMsg");
-      if (!token) { msg.classList.remove("hidden"); msg.textContent = "請先輸入 GitHub Token"; return; }
-      localStorage.setItem(K.token, token);
-      updateAccountDot();
-      msg.classList.remove("hidden");
-      msg.textContent = "⏳ 正在連線 GitHub 帳號...";
+    const gNotice = (t, err) => { const el = $("gMsg"); el.className = `mt-2 text-[11px] ${err ? "text-rose-400" : "text-emerald-400"}`; el.textContent = t; };
 
-      const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
-      const fileName = "otaku-countdown-sync.json";
+    function gLogin() {
+      const cid = $("gCidIn").value.trim();
+      if (!cid) return gNotice("請先貼上 Google OAuth 用戶端 ID", 1);
+      if (!window.google?.accounts) return gNotice("Google 元件載入中，請稍候再試", 1);
+      S.cid = cid; saveS();
+      google.accounts.oauth2.initTokenClient({
+        client_id: cid,
+        scope: "https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile",
+        callback: async r => {
+          if (r.error) return gNotice(`登入失敗：${r.error}`, 1);
+          gToken = r.access_token;
+          try { const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: `Bearer ${gToken}` } }); if (res.ok) { S.user = await res.json(); saveS(); } } catch {}
+          updateGProfile(); gNotice("✅ Google 帳號已連線！");
+        }
+      }).requestAccessToken({ prompt: "" });
+    }
 
+    async function gDrive(mode) {
+      if (!gToken) return gLogin();
+      gNotice("⏳ 正在連線 Google 雲端...");
+      const h = { Authorization: `Bearer ${gToken}` }, fname = "otaku-sync.json";
       try {
-        let gistId = localStorage.getItem(K.gist);
-        if (!gistId) {
-          const listRes = await fetch("https://api.github.com/gists", { headers });
-          if (!listRes.ok) throw new Error("Token 驗證失敗");
-          const gists = await listRes.json();
-          const found = gists.find(g => g.files && g.files[fileName]);
-          if (found) { gistId = found.id; localStorage.setItem(K.gist, gistId); }
-        }
-
+        const list = await (await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name%3D'${fname}'&fields=files(id)`, { headers: h })).json();
+        let fid = list.files?.[0]?.id;
         if (mode === "push") {
-          const payload = {
-            description: "ACG & J-POP Countdown Sync Data",
-            public: false,
-            files: {
-              [fileName]: {
-                content: JSON.stringify({
-                  custom: getJson(K.custom, []),
-                  hidden: getJson(K.hidden, []),
-                  rss: localStorage.getItem(K.rss),
-                  csv: localStorage.getItem(K.csv)
-                }, null, 2)
-              }
-            }
-          };
-          const res = await fetch(gistId ? `https://api.github.com/gists/${gistId}` : "https://api.github.com/gists", {
-            method: gistId ? "PATCH" : "POST", headers, body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error("上傳失敗");
-          const data = await res.json();
-          localStorage.setItem(K.gist, data.id);
-          msg.textContent = "✅ 已成功備份至您的 GitHub 帳號！";
+          if (!fid) fid = (await (await fetch("https://www.googleapis.com/drive/v3/files", { method: "POST", headers: { ...h, "Content-Type": "application/json" }, body: JSON.stringify({ name: fname, parents: ["appDataFolder"] }) })).json()).id;
+          await fetch(`https://www.googleapis.com/upload/drive/v3/files/${fid}?uploadType=media`, { method: "PATCH", headers: { ...h, "Content-Type": "application/json" }, body: JSON.stringify({ custom: S.custom, hidden: S.hidden, rss: S.rss, csv: S.csv }) });
+          gNotice("✅ 已成功備份至您的 Google 帳號！");
         } else {
-          if (!gistId) throw new Error("帳號內尚無備份紀錄");
-          const res = await fetch(`https://api.github.com/gists/${gistId}`, { headers });
-          const data = await res.json();
-          const parsed = JSON.parse(data.files[fileName].content);
-          if (parsed.custom) setJson(K.custom, parsed.custom);
-          if (parsed.hidden) setJson(K.hidden, parsed.hidden);
-          if (parsed.rss !== undefined && parsed.rss !== null) localStorage.setItem(K.rss, parsed.rss);
-          if (parsed.csv) localStorage.setItem(K.csv, parsed.csv);
-          msg.textContent = "✅ 已從 GitHub 帳號還原所有場次與設定！";
-          syncAll();
+          if (!fid) return gNotice("此帳號尚無備份紀錄", 1);
+          const d = await (await fetch(`https://www.googleapis.com/drive/v3/files/${fid}?alt=media`, { headers: h })).json();
+          Object.assign(S, d); saveS(); syncAll(); gNotice("✅ 已從 Google 帳號還原所有資料！");
         }
-      } catch (err) {
-        msg.textContent = `❌ ${err.message || "同步發生錯誤"}`;
-      }
+      } catch { gNotice("❌ 同步失敗，請重新登入授權", 1); }
     }
 
-    function hideEvent(id) {
-      const hidden = getJson(K.hidden, []);
-      if (!hidden.includes(id)) hidden.push(id);
-      setJson(K.hidden, hidden);
-      setJson(K.custom, getJson(K.custom, []).filter(e => e.id !== id));
-      render();
+    function hideEv(id) {
+      S.hidden = [...new Set([...S.hidden, id])];
+      S.custom = S.custom.filter(e => e.id !== id);
+      saveS(); render();
     }
 
     function ics(id) {
       const ev = allEvents().find(x => x.id === id); if (!ev) return;
       const s = new Date(ev.targetIso), u = d => d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
-      const blob = new Blob([[ "BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",`UID:${ev.id}`,`DTSTAMP:${u(new Date())}`,`DTSTART:${u(s)}`,`DTEND:${u(new Date(+s+72e5))}`,`SUMMARY:${ev.title}`,`LOCATION:${ev.venue}`,"END:VEVENT","END:VCALENDAR" ].join("\r\n")], { type: "text/calendar" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${ev.id}.ics`; a.click();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",`UID:${ev.id}`,`DTSTAMP:${u(new Date())}`,`DTSTART:${u(s)}`,`DTEND:${u(new Date(+s+72e5))}`,`SUMMARY:${ev.title}`,`LOCATION:${ev.venue}`,"END:VEVENT","END:VCALENDAR"].join("\r\n")], { type: "text/calendar" }));
+      a.download = `${ev.id}.ics`; a.click();
     }
 
     function render() {
-      const all = allEvents();
-      const list = all.filter(e => cat === "all" || e.category === cat);
-      document.querySelectorAll(".cat-btn").forEach(b => {
-        const c = b.dataset.cat;
-        b.querySelector(".cnt").textContent = c === "all" ? all.length : all.filter(e => e.category === c).length;
-      });
-      $("filterSummary").textContent = `${META[cat].label}・共 ${list.length} 場`;
-
+      const all = allEvents(), list = all.filter(e => cat === "all" || e.category === cat);
+      document.querySelectorAll(".cat-btn").forEach(b => b.querySelector(".cnt").textContent = b.dataset.cat === "all" ? all.length : all.filter(e => e.category === b.dataset.cat).length);
+      $("summary").textContent = `${META[cat].label}・共 ${list.length} 場`;
       $("grid").innerHTML = list.map(ev => {
-        const m = META[ev.category] || META.anime;
-        const url = ev.sourceUrl || `https://www.google.com/search?q=${encodeURIComponent(ev.title)}`;
-        return `<article class="group flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-zinc-900/75 p-4.5 p-5 transition hover:border-white/15" data-iso="${ev.targetIso}">
+        const m = META[ev.category] || META.anime, url = ev.sourceUrl || `https://www.google.com/search?q=${encodeURIComponent(ev.title)}`;
+        return `<article class="flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-zinc-900/75 p-5" data-iso="${ev.targetIso}">
           <div>
             <div class="mb-2.5 flex items-center justify-between gap-2">
               <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${m.cls}">${m.label}</span>
               <div class="flex items-center gap-1.5">
                 <span class="rounded-md bg-white/[0.05] px-2 py-0.5 text-[11px] text-zinc-300">${ev.stageLabel}</span>
-                <button onclick="hideEvent('${ev.id}')" title="隱藏此場次" class="rounded-md px-1.5 py-0.5 text-[11px] text-zinc-500 hover:bg-white/10 hover:text-zinc-200">✕</button>
+                <button onclick="hideEv('${ev.id}')" class="rounded-md px-1.5 py-0.5 text-[11px] text-zinc-500 hover:bg-white/10 hover:text-zinc-200">✕</button>
               </div>
             </div>
             <h2 class="text-base font-bold leading-snug text-white">${ev.title}</h2>
-            <div class="mt-2.5 space-y-1 text-xs text-zinc-300">
-              <p class="flex items-center gap-1.5"><span class="text-zinc-500">時間</span>${formatTime(ev.targetIso, ev)}</p>
-              <p class="flex items-center gap-1.5"><span class="text-zinc-500">地點</span>${ev.venue}（${ev.city}）</p>
-            </div>
+            <p class="mt-2.5 text-xs text-zinc-300"><span class="mr-1.5 text-zinc-500">時間</span>${fmtTime(ev.targetIso, ev)}</p>
+            <p class="mt-1 text-xs text-zinc-300"><span class="mr-1.5 text-zinc-500">地點</span>${ev.venue}（${ev.city}）</p>
           </div>
           <div class="mt-4">
             <div class="cd"></div>
             <div class="mt-3.5 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs">
               <div class="flex gap-3.5">
-                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue)}" target="_blank" class="font-medium text-indigo-400 hover:text-indigo-300">地圖導航</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.venue)}" target="_blank" class="font-medium text-indigo-400">地圖導航</a>
                 <a href="${url}" target="_blank" class="font-medium text-zinc-400 hover:text-white">官方情報</a>
               </div>
-              <button onclick="ics('${ev.id}')" class="rounded-lg bg-white/[0.06] px-2.5 py-1 text-zinc-200 hover:bg-white/10">＋ 行事曆</button>
+              <button onclick="ics('${ev.id}')" class="rounded-lg bg-white/[0.06] px-2.5 py-1 text-zinc-200">＋ 行事曆</button>
             </div>
           </div>
         </article>`;
@@ -445,97 +358,62 @@
     }
 
     function tick() {
-      const now = Date.now();
-      const list = allEvents().filter(e => cat === "all" || e.category === cat);
-      const next = list.find(e => new Date(e.targetIso) > now);
-
+      const now = Date.now(), next = allEvents().filter(e => cat === "all" || e.category === cat).find(e => new Date(e.targetIso) > now);
+      $("spot").classList.toggle("hidden", !next);
       if (next) {
         const d = new Date(next.targetIso) - now;
-        $("spot").classList.remove("hidden");
         $("spotBadge").textContent = `距離下一場【${META[cat].label}】還有`;
         $("spotTitle").textContent = next.title;
-        // 同步套用 formatTime(next.targetIso, next) 確保切換時區時焦點卡片即時連動
-        $("spotMeta").textContent = `${next.venue} ・ ${formatTime(next.targetIso, next)}`;
+        $("spotMeta").textContent = `${next.venue} ・ ${fmtTime(next.targetIso, next)}`;
         $("spotTimer").textContent = `${Math.floor(d/864e5)}天 ${String(Math.floor(d%864e5/36e5)).padStart(2,"0")}時 ${String(Math.floor(d%36e5/6e4)).padStart(2,"0")}分 ${String(Math.floor(d%6e4/1e3)).padStart(2,"0")}秒`;
-      } else {
-        $("spot").classList.add("hidden");
       }
-
       document.querySelectorAll("article[data-iso]").forEach(el => {
         const d = new Date(el.dataset.iso) - now, box = el.querySelector(".cd");
-        if (d <= 0) {
-          box.innerHTML = `<div class="rounded-2xl bg-emerald-500/10 py-2.5 text-center text-xs font-medium text-emerald-300">活動已開始或結束</div>`;
-          return;
-        }
-        const vals = [Math.floor(d/864e5), Math.floor(d%864e5/36e5), Math.floor(d%36e5/6e4), Math.floor(d%6e4/1e3)];
-        box.innerHTML = `<div class="tabular grid grid-cols-4 gap-2 text-center">${vals.map((v,i)=>`<div class="rounded-2xl border border-white/[0.05] bg-zinc-950/90 py-2"><div class="font-mono text-lg font-bold text-indigo-400">${String(v).padStart(2,"0")}</div><div class="text-[10px] text-zinc-500">${"天時分秒"[i]}</div></div>`).join("")}</div>`;
+        if (d <= 0) { box.innerHTML = `<div class="rounded-2xl bg-emerald-500/10 py-2.5 text-center text-xs text-emerald-300">活動已開始或結束</div>`; return; }
+        const v = [Math.floor(d/864e5), Math.floor(d%864e5/36e5), Math.floor(d%36e5/6e4), Math.floor(d%6e4/1e3)];
+        box.innerHTML = `<div class="tabular grid grid-cols-4 gap-2 text-center">${v.map((n,i)=>`<div class="rounded-2xl border border-white/[0.05] bg-zinc-950/90 py-2"><div class="font-mono text-lg font-bold text-indigo-400">${String(n).padStart(2,"0")}</div><div class="text-[10px] text-zinc-500">${"天時分秒"[i]}</div></div>`).join("")}</div>`;
       });
     }
 
-    // 分類標籤切換
     document.querySelectorAll(".cat-btn").forEach(b => b.onclick = () => {
       cat = b.dataset.cat;
-      document.querySelectorAll(".cat-btn").forEach(x => x.className = "cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition");
-      b.className = "cat-btn shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-zinc-950 transition";
+      document.querySelectorAll(".cat-btn").forEach(x => x.className = "cat-btn shrink-0 rounded-full bg-white/[0.05] px-3.5 py-1 text-xs font-medium text-zinc-400");
+      b.className = "cat-btn shrink-0 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-zinc-950";
       render();
     });
 
-    // 單鍵時區切換（即時更新卡片與頂部橫幅）
     document.querySelectorAll(".tz-btn").forEach(b => b.onclick = () => {
-      tzMode = b.dataset.tz;
-      document.querySelectorAll(".tz-btn").forEach(x => x.className = "tz-btn rounded-lg px-2.5 py-1 font-medium text-zinc-400 hover:text-zinc-200 transition");
-      b.className = "tz-btn rounded-lg bg-zinc-700/80 px-2.5 py-1 font-semibold text-white transition";
+      tz = b.dataset.tz;
+      document.querySelectorAll(".tz-btn").forEach(x => x.className = "tz-btn rounded-lg px-2.5 py-1 font-medium text-zinc-400");
+      b.className = "tz-btn rounded-lg bg-zinc-700/80 px-2.5 py-1 font-semibold text-white";
       render();
     });
 
-    // 彈窗與同步控制
     $("addBtn").onclick = () => toggle("addModal", 1);
-    $("syncBtn").onclick = () => { $("ghTokenIn").value = localStorage.getItem(K.token) || ""; $("cloudMsg").classList.add("hidden"); toggle("syncModal", 1); };
-    $("pushCloudBtn").onclick = () => cloudSync("push");
-    $("pullCloudBtn").onclick = () => cloudSync("pull");
+    $("gBtn").onclick = () => { $("gCidIn").value = S.cid || ""; $("gMsg").classList.add("hidden"); updateGProfile(); toggle("gModal", 1); };
+    $("gLoginBtn").onclick = gLogin;
+    $("gPush").onclick = () => gDrive("push");
+    $("gPull").onclick = () => gDrive("pull");
+    $("gLogout").onclick = () => { if (gToken && window.google) google.accounts.oauth2.revoke(gToken, ()=>{}); gToken = null; S.user = null; saveS(); updateGProfile(); gNotice("已登出 Google 帳號"); };
 
-    $("copyCodeBtn").onclick = () => {
-      const code = btoa(encodeURIComponent(JSON.stringify({ custom: getJson(K.custom, []), hidden: getJson(K.hidden, []) })));
-      navigator.clipboard?.writeText(code);
-      $("cloudMsg").classList.remove("hidden");
-      $("cloudMsg").textContent = "✅ 已複製同步碼至剪貼簿！";
-    };
-    $("importCodeBtn").onclick = () => {
-      const code = prompt("請貼上同步碼：");
-      if (!code) return;
-      try {
-        const data = JSON.parse(decodeURIComponent(atob(code.trim())));
-        if (data.custom) setJson(K.custom, data.custom);
-        if (data.hidden) setJson(K.hidden, data.hidden);
-        render();
-        $("cloudMsg").classList.remove("hidden");
-        $("cloudMsg").textContent = "✅ 已匯入同步碼資料！";
-      } catch { alert("同步碼格式錯誤"); }
-    };
+    $("copyCode").onclick = () => { navigator.clipboard?.writeText(btoa(encodeURIComponent(JSON.stringify({ custom: S.custom, hidden: S.hidden })))); gNotice("✅ 已複製備份碼！"); };
+    $("impCode").onclick = () => { try { const c = prompt("貼上備份碼："); if (c) { Object.assign(S, JSON.parse(decodeURIComponent(atob(c.trim())))); saveS(); render(); gNotice("✅ 已還原資料！"); } } catch { alert("格式錯誤"); } };
 
-    $("feedBtn").onclick = () => {
-      const saved = localStorage.getItem(K.rss);
-      $("rssIn").value = saved !== null ? saved : DEFAULT_RSS;
-      $("csvIn").value = localStorage.getItem(K.csv) || "";
-      toggle("feedModal", 1);
-    };
-    $("saveFeed").onclick = () => { localStorage.setItem(K.rss, $("rssIn").value.trim()); $("csvIn").value.trim() ? localStorage.setItem(K.csv, $("csvIn").value.trim()) : localStorage.removeItem(K.csv); toggle("feedModal", 0); syncAll(); };
-    $("resetFeed").onclick = () => { localStorage.removeItem(K.rss); localStorage.removeItem(K.csv); toggle("feedModal", 0); syncAll(); };
+    $("feedBtn").onclick = () => { $("rssIn").value = S.rss; $("csvIn").value = S.csv; toggle("feedModal", 1); };
+    $("saveFeed").onclick = () => { S.rss = $("rssIn").value.trim(); S.csv = $("csvIn").value.trim(); saveS(); toggle("feedModal", 0); syncAll(); };
+    $("resetFeed").onclick = () => { S.rss = DEF_RSS; S.csv = ""; saveS(); toggle("feedModal", 0); syncAll(); };
 
     $("addForm").onsubmit = e => {
       e.preventDefault();
-      const [off, tz, city] = $("fTz").value.split("|"), custom = getJson(K.custom, []);
-      custom.push({ id: "c-"+Date.now(), title: $("fTitle").value.trim(), category: $("fCat").value, stageLabel: $("fStage").value.trim(), targetIso: `${$("fDt").value}:00${off}`, localTimezone: tz, venue: $("fVenue").value.trim(), city, sourceUrl: $("fUrl").value.trim(), isCustom: true });
-      setJson(K.custom, custom);
-      e.target.reset(); toggle("addModal", 0); render();
+      const [off, localTimezone, city] = $("fTz").value.split("|");
+      S.custom.push({ id: "c-"+Date.now(), title: $("fTitle").value.trim(), category: $("fCat").value, stageLabel: $("fStage").value.trim(), targetIso: `${$("fDt").value}:00${off}`, localTimezone, venue: $("fVenue").value.trim(), city, sourceUrl: $("fUrl").value.trim(), isCustom: true });
+      saveS(); e.target.reset(); toggle("addModal", 0); render();
     };
 
     window.addEventListener("online", syncAll);
     window.addEventListener("offline", () => { $("syncBadge").textContent = `離線模式・已載入本機快取（${allEvents().length} 筆）`; });
 
-    updateAccountDot();
-    syncAll();
-    setInterval(tick, 1000);
+    updateGProfile(); syncAll(); setInterval(tick, 1000);
   </script>
 </body>
 </html>
