@@ -62,8 +62,11 @@
       </div>
     </section>
 
-    <div class="mb-3.5 flex items-center justify-between gap-2">
-      <span id="sum" class="text-xs font-medium text-zinc-400"></span>
+    <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs text-zinc-400">
+        <span id="sum" class="font-medium"></span>
+        <span id="liveClk" class="tabular ml-2 text-[11px] text-indigo-300"></span>
+      </div>
       <div id="tzBar" class="inline-flex rounded-xl border border-white/[0.08] bg-zinc-900 p-0.5 text-[11px]"></div>
     </div>
 
@@ -170,10 +173,13 @@
       return [...map.values()].sort((a, b) => new Date(a.targetIso) - new Date(b.targetIso));
     }
 
+    const evNativeTz = ev => ev.localTimezone || (String(ev.targetIso).includes("+09:00") ? "Asia/Tokyo" : "Asia/Taipei");
+
     function fmt(iso, ev) {
-      const z = tz !== "event" ? tz : (ev.localTimezone || (String(iso).includes("+09:00") ? "Asia/Tokyo" : "Asia/Taipei"));
+      const native = evNativeTz(ev), z = tz !== "event" ? tz : native;
       const p = new Intl.DateTimeFormat("zh-TW", { timeZone: z, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date(iso)).reduce((a, x) => (a[x.type] = x.value, a), {});
-      return `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}（${z === "Asia/Tokyo" ? "日本 +9" : "台灣 +8"}）`;
+      const shifted = tz !== "event" && tz !== native;
+      return `<span class="${shifted ? 'font-semibold text-indigo-300' : ''}">${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}（${z === "Asia/Tokyo" ? "日本 +9" : "台灣 +8"}${shifted ? "・已換算" : ""}）</span>`;
     }
 
     function parseRss(items, url) {
@@ -286,7 +292,7 @@
       }).join("");
 
       $("tzBar").innerHTML = TZS.map(([k, l]) => `<button onclick="tz='${k}';render()" class="rounded-lg px-2.5 py-1 transition ${tz===k?'bg-zinc-700/80 font-semibold text-white':'font-medium text-zinc-400'}">${l}</button>`).join("");
-      $("sum").textContent = `${CATS[cat].l}・共 ${list.length} 場`;
+      $("sum").textContent = `${CATS[cat].l}・${list.length} 場`;
 
       $("grid").innerHTML = list.map(ev => {
         const m = CATS[ev.category] || CATS.anime, url = ev.sourceUrl || `https://www.google.com/search?q=${encodeURIComponent(ev.title)}`;
@@ -319,12 +325,19 @@
 
     function tick() {
       const now = Date.now(), next = events().filter(e => cat === "all" || e.category === cat).find(e => new Date(e.targetIso) > now);
+      if (tz === "event") {
+        $("liveClk").textContent = "";
+      } else {
+        const nowStr = new Intl.DateTimeFormat("zh-TW", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
+        $("liveClk").textContent = `・${tz === "Asia/Tokyo" ? "日本" : "台灣"}現在 ${nowStr}`;
+      }
+
       $("spot").classList.toggle("hidden", !next);
       if (next) {
         const d = new Date(next.targetIso) - now;
         $("spotTag").textContent = `距離下一場【${CATS[cat].l}】還有`;
         $("spotTitle").textContent = next.title;
-        $("spotMeta").textContent = `${next.venue || next.city} ・ ${fmt(next.targetIso, next)}`;
+        $("spotMeta").innerHTML = `${next.venue || next.city} ・ ${fmt(next.targetIso, next)}`;
         $("spotTime").textContent = `${Math.floor(d/864e5)}天 ${String(Math.floor(d%864e5/36e5)).padStart(2,"0")}時 ${String(Math.floor(d%36e5/6e4)).padStart(2,"0")}分 ${String(Math.floor(d%6e4/1e3)).padStart(2,"0")}秒`;
       }
       document.querySelectorAll("article[data-iso]").forEach(el => {
