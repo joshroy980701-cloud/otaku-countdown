@@ -71,17 +71,6 @@
     "note": "待望の第5弾！初の札幌公演開催決定！ケビンス第5回単独ライブ 『悪い素行』12月5日（土）11:00よりFANYチケット"
   },
   {
-    "id": "rss-5b0e7dc4e8",
-    "title": "BOOK☆WALKERｘ厭世醫師阿萬 測驗送優惠券&amp;amp;特製書架 2026 年暢銷金榜公開",
-    "category": "anime",
-    "stageLabel": "RSS 情報",
-    "targetIso": "2026-12-07T10:30:00+08:00",
-    "localTimezone": "Asia/Taipei",
-    "venue": "台灣會場（詳見原文）",
-    "city": "台灣",
-    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316127"
-  },
-  {
     "id": "rss-d4a8dcd377",
     "title": "木棉花「超動漫研究社」12/10 高雄夢時代登場 《黃泉使者》Q 版主題門面首度亮相",
     "category": "anime",
@@ -163,17 +152,6 @@
     "city": "台北",
     "sourceUrl": "https://www.comicworld.com.tw/",
     "note": "12/12–12/13 雙日舉辦，16:10 截止入場"
-  },
-  {
-    "id": "rss-977d9cb052",
-    "title": "2026 第四屆金 V 獎公開新一波來賓名單「茸茸鼠」、「Hebi」等人將參與活動演出",
-    "category": "anime",
-    "stageLabel": "RSS 情報",
-    "targetIso": "2026-12-12T10:30:00+08:00",
-    "localTimezone": "Asia/Taipei",
-    "venue": "台灣會場（詳見原文）",
-    "city": "台灣",
-    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316119"
   },
   {
     "id": "rss-053bc12aa1",
@@ -568,6 +546,17 @@
     "venue": "台灣會場（詳見原文）",
     "city": "台灣",
     "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316107"
+  },
+  {
+    "id": "rss-7843409f72",
+    "title": "美波 Minami 2027 亞洲巡演重返台北 預定 2027 年 3 月 20 日北流開唱",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-03-20T18:00:00+08:00",
+    "localTimezone": "Asia/Taipei",
+    "venue": "台灣會場（詳見原文）",
+    "city": "台灣",
+    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316189"
   },
   {
     "id": "rss-cac484700a",
