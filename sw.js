@@ -1,5 +1,5 @@
-const CACHE = 'acg-countdown-v4';
-const SHELL = ['./', './index.html', './manifest.json', './icon-512.png'];
+const CACHE = 'acg-countdown-v5';
+const SHELL = ['./', './index.html', './manifest.json', './icon-512.png', './custom.ttf'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).catch(() => {})));
