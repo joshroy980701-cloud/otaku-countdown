@@ -17,6 +17,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @font-face { font-family: 'MyFont'; src: url('./custom.ttf'); font-display: swap; }
+    html, body { height: 100%; overscroll-behavior-y: contain; }
     body, .font-mono { font-family: 'MyFont', system-ui, sans-serif; }
     .tabular { font-variant-numeric: tabular-nums; }
     .no-sb::-webkit-scrollbar { display: none; }
@@ -28,39 +29,43 @@
     .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.8); padding: 1rem; backdrop-filter: blur(4px); }
     .modal.open { display: flex; }
     .box { width: 100%; max-width: 28rem; border-radius: 1.5rem; border: 1px solid rgba(255,255,255,.1); background: #18181b; padding: 1.25rem; }
-    html.is-embed #brandBox, html.is-embed #gBtn { display: none !important; }
-    html.is-embed #topRow { justify-content: flex-end; }
-    html.is-embed header { border-bottom-color: transparent; }
+    html.is-embed #brandIcon, html.is-embed #brandTitle, html.is-embed #gBtn { display: none !important; }
+    html.is-embed #topRow { justify-content: space-between; }
+    html.is-embed header { border-bottom-color: rgba(255,255,255,.06); }
   </style>
 </head>
-<body class="min-h-screen bg-[#09090b] text-zinc-100 antialiased">
+<body class="min-h-[100dvh] bg-[#09090b] text-zinc-100 antialiased">
 
-  <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#09090b]/85 backdrop-blur-xl">
-    <div class="mx-auto max-w-4xl px-3.5 pt-3 pb-2.5">
+  <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#09090b]/90 backdrop-blur-xl">
+    <div class="mx-auto max-w-4xl px-3.5 pt-2.5 pb-2">
       <div id="topRow" class="flex items-center justify-between gap-2">
         <div id="brandBox" class="flex items-center gap-2 min-w-0">
-          <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600">
+          <div id="brandIcon" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600">
             <svg class="h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           </div>
           <div class="min-w-0">
-            <h1 class="truncate text-sm font-bold text-white sm:text-base">ACG &amp; J-POP 倒數</h1>
-            <p id="badge" class="truncate text-[10px] text-zinc-400">載入中...</p>
+            <h1 id="brandTitle" class="truncate text-sm font-bold text-white sm:text-base">ACG &amp; J-POP 倒數</h1>
+            <p id="badge" class="truncate text-[11px] text-zinc-400">載入中...</p>
           </div>
         </div>
-        <div class="flex shrink-0 items-center gap-1">
+        <div class="flex shrink-0 items-center gap-1.5">
           <button id="gBtn" class="btn flex items-center gap-1.5">
             <img id="gAva" class="hidden h-3.5 w-3.5 rounded-full" referrerpolicy="no-referrer" alt="" />
             <span id="gTxt">Google 登入</span>
+          </button>
+          <button id="reloadBtn" class="btn flex items-center gap-1" title="點一下同步最新情報，連點兩下強制重載頁面">
+            <svg id="reloadIco" class="h-3.5 w-3.5 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span class="hidden sm:inline">重載</span>
           </button>
           <button id="feedBtn" class="btn">RSS</button>
           <button id="addBtn" class="btn btn-p">＋新增</button>
         </div>
       </div>
-      <nav id="cats" class="no-sb mt-2.5 flex gap-1.5 overflow-x-auto"></nav>
+      <nav id="cats" class="no-sb mt-2 flex gap-1.5 overflow-x-auto"></nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-4xl px-3.5 py-4">
+  <main class="mx-auto max-w-4xl px-3.5 pt-3.5 pb-24">
     <section id="spot" class="mb-5 hidden rounded-3xl border border-indigo-500/25 bg-gradient-to-br from-indigo-950/60 via-zinc-900 to-zinc-900 p-5">
       <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div class="min-w-0">
@@ -165,7 +170,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     navigator.serviceWorker?.register("./sw.js").catch(() => {});
@@ -239,7 +244,7 @@
     }
 
     let S = Object.assign({ custom: [], hidden: [], cache: [], csv: "" }, readJson("otaku_v4", {}));
-    let cat = "all", tz = "event", fbUser = null, pushTimer = null, rssSyncing = false;
+    let cat = "all", tz = "event", fbUser = null, pushTimer = null, rssSyncing = false, loggingIn = false;
 
     const msg = (t, err = false) => {
       const e = $("gMsg");
@@ -371,6 +376,9 @@
       if (user) await syncFirebase(false);
     });
 
+    await auth.authStateReady?.();
+    getRedirectResult(auth).catch(() => {});
+
     function events() {
       const now = Date.now(), hid = new Set(S.hidden), map = new Map(), seen = new Set();
       [...BASE, ...S.cache, ...S.custom].forEach((r) => {
@@ -490,7 +498,6 @@
     }
 
     async function sync() {
-      /* 先從主程式已快取的 RSS 文章池 (cached_articles_v2) 秒速萃取活動倒數 */
       const mainCached = readJson("cached_articles_v2", []);
       if (Array.isArray(mainCached) && mainCached.length) {
         const instantRss = parseRss(mainCached, "shared-cache");
@@ -614,15 +621,56 @@
       });
     }
 
+    /* 獨立重新載入：單按同步最新情報，連按兩下強制清快取重整倒數頁 */
+    let reloadClicks = 0, reloadTimer = null;
+    $("reloadBtn").onclick = async () => {
+      reloadClicks++;
+      clearTimeout(reloadTimer);
+      reloadTimer = setTimeout(() => { reloadClicks = 0; }, 1500);
+
+      $("reloadIco").style.transform = `rotate(${reloadClicks * 360}deg)`;
+      $("badge").textContent = "正在重新載入...";
+
+      try {
+        const regs = await navigator.serviceWorker?.getRegistrations?.();
+        regs?.forEach((r) => r.update().catch(() => {}));
+      } catch {}
+
+      if (reloadClicks >= 2) {
+        const u = new URL(location.href);
+        u.searchParams.set("_r", Date.now());
+        location.replace(u.toString());
+        return;
+      }
+
+      await sync();
+      if (fbUser) await syncFirebase(false);
+    };
+
     $("addBtn").onclick = () => ui("aModal", 1);
     $("gBtn").onclick = async () => {
       if (!fbUser) {
+        if (loggingIn) return;
+        loggingIn = true;
+        $("gTxt").textContent = "登入中...";
         try {
           const provider = new GoogleAuthProvider();
           provider.setCustomParameters({ prompt: "select_account" });
           await signInWithPopup(auth, provider);
         } catch (e) {
-          alert(`登入失敗：${e?.message || "請重試"}`);
+          const code = e?.code || "";
+          if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+            await signInWithRedirect(auth, provider);
+            return;
+          }
+          if (code !== "auth/cancelled-popup-request" && code !== "auth/popup-closed-by-user") {
+            alert(`登入失敗：${e?.message || "請重試"}`);
+          }
+        } finally {
+          loggingIn = false;
+          updG();
         }
         return;
       }
@@ -712,4 +760,3 @@
   </script>
 </body>
 </html>
-   
