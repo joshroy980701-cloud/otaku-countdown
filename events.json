@@ -115,17 +115,6 @@
     "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316480"
   },
   {
-    "id": "rss-982c3881e1",
-    "title": "《多卡波王國 連結 2》介紹由吉崎觀音所設計的角色 全新模式及跨平台連線詳情揭曉",
-    "category": "anime",
-    "stageLabel": "RSS 情報",
-    "targetIso": "2026-12-10T10:30:00+08:00",
-    "localTimezone": "Asia/Taipei",
-    "venue": "台灣會場（詳見原文）",
-    "city": "台灣",
-    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316568"
-  },
-  {
     "id": "rss-446032e1ca",
     "title": "BIGBANG高雄世運演唱會12/10加場開賣！寬宏售票時間、票價、座位圖一次看－活動旅遊全攻略｜商周 - 商周",
     "category": "jpop",
@@ -1041,6 +1030,17 @@
     "city": "台灣",
     "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2OTVBWjU0MTN0b1pYVHV1UUR5djMzMDNuT3BRNFZEWllHUjQtR3g3ODcwRkhuempRREMyeldQVFdObHhLQmJRUllpXzBZNzViS1drVG9EODJTc0c4RFdaanBLcnhpcmdjM3BDZzl5TEd3b2NqVUxPeQ?oc=5",
     "note": "《Love Live! Superstar!!》聲優岬奈子2027台北國際動漫節見面會，門票即將於11月28日啟售 &n"
+  },
+  {
+    "id": "rss-de91dfee3f",
+    "title": "《三國群英傳：策定九州》×《幻想三國誌 II》聯動預告公開 線下見面會圓滿成功",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-11-29T18:00:00+08:00",
+    "localTimezone": "Asia/Taipei",
+    "venue": "台灣會場（詳見原文）",
+    "city": "台灣",
+    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316647"
   },
   {
     "id": "rss-2810dcaf4e",
