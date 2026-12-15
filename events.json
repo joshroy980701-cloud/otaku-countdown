@@ -256,17 +256,6 @@
     "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316265"
   },
   {
-    "id": "rss-cde742f453",
-    "title": "《異世界悠閒農家 夢想生活》12 月 17 日上線 一邊從事農業與貿易、一邊開拓村莊",
-    "category": "anime",
-    "stageLabel": "RSS 情報",
-    "targetIso": "2026-12-17T10:30:00+08:00",
-    "localTimezone": "Asia/Taipei",
-    "venue": "台灣會場（詳見原文）",
-    "city": "台灣",
-    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316782"
-  },
-  {
     "id": "rss-7bcad9e0ca",
     "title": "宅一番「動漫主場」快閃店 12/18 起至明年 4 月進駐華山 1914 文創園區",
     "category": "anime",
@@ -312,6 +301,17 @@
     "city": "日本",
     "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CQnA5a056QkZBZXozb3NMTEh3TW02OGVsYTIwenB0amgxN3BfM3hDZHowVHdxMk56SGtGWloxTFVsNE82cHMxVEFHbllqSmwwNmhSSFFOMjV6Zw?oc=5",
     "note": "アドベンチャーワールドでヒゲパパに会おう！１２月１９日（土）・２０日（日）「ヒゲパパ２０２６ クリスマスライブ」を開催い"
+  },
+  {
+    "id": "rss-be7544dad7",
+    "title": "北中南威秀「宅一番」快閃店 12/22 登場 推出《藥師少女的獨語》《名偵探光之美少女》全新周邊",
+    "category": "anime",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2026-12-22T10:30:00+08:00",
+    "localTimezone": "Asia/Taipei",
+    "venue": "台灣會場（詳見原文）",
+    "city": "台灣",
+    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316807"
   },
   {
     "id": "rss-3015d981cf",
