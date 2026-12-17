@@ -454,17 +454,6 @@
     "note": "ATEEZ演唱會2026台灣｜門票加開1/8中午開賣！票價、座位一覽 &nbsp;&nbsp; TVBS新聞"
   },
   {
-    "id": "rss-c93d7e6c44",
-    "title": "《異於天堂》公開 Ado 演唱的劇中歌曲「Love of our life」及藤岡靛等演員訪談影片",
-    "category": "anime",
-    "stageLabel": "RSS 情報",
-    "targetIso": "2027-01-15T10:30:00+08:00",
-    "localTimezone": "Asia/Taipei",
-    "venue": "台灣會場（詳見原文）",
-    "city": "台灣",
-    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316951"
-  },
-  {
     "id": "rss-7c3883e87f",
     "title": "NCT WISH高雄演唱會2027！1/23唱進高雄巨蛋，票價、搶票時間一次看 - Marie Claire 美麗佳人",
     "category": "jpop",
@@ -678,6 +667,17 @@
     "venue": "台灣會場（詳見原文）",
     "city": "台灣",
     "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316107"
+  },
+  {
+    "id": "rss-ac5471bd15",
+    "title": "全新《航海王》動畫交響音樂會明年 3 月台北小巨蛋登場",
+    "category": "jpop",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-03-17T18:00:00+08:00",
+    "localTimezone": "Asia/Taipei",
+    "venue": "月台北小巨蛋",
+    "city": "台灣",
+    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=317017"
   },
   {
     "id": "rss-cac484700a",
