@@ -428,17 +428,6 @@
     "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=316361"
   },
   {
-    "id": "rss-c4cd86ab9c",
-    "title": "《小魔女 DoReMi》MAHO 堂魔法雜貨店快閃活動 12 月 31 日松菸正式登場",
-    "category": "anime",
-    "stageLabel": "RSS 情報",
-    "targetIso": "2026-12-31T10:30:00+08:00",
-    "localTimezone": "Asia/Taipei",
-    "venue": "日在台北松山文創園區",
-    "city": "台灣",
-    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=317706"
-  },
-  {
     "id": "rss-5e5caddc15",
     "title": "DOBERMAN INFINITY、12/31に大阪・なんばHatchでカウントダウンライブ開催決定 - 音楽業界総合情報サイト",
     "category": "jpop",
@@ -643,6 +632,17 @@
     "venue": "台灣會場（詳見原文）",
     "city": "台灣",
     "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=317631"
+  },
+  {
+    "id": "rss-e89fc31793",
+    "title": "【TiCA27】尖端出版社公開 2027 台北國際動漫節首賣情報",
+    "category": "anime",
+    "stageLabel": "RSS 情報",
+    "targetIso": "2027-01-28T10:30:00+08:00",
+    "localTimezone": "Asia/Taipei",
+    "venue": "在台北世貿",
+    "city": "台灣",
+    "sourceUrl": "https://gnn.gamer.com.tw/detail.php?sn=317750"
   },
   {
     "id": "rss-b6d7a12978",
